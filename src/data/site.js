@@ -6,7 +6,7 @@ export const CHAPTERS = [
     title: 'Education for people of every age',
     photo: 'https://i.imgur.com/R56hfXl.jpeg',
     alt: 'Children playing harmonium and tabla at a Baal-Sanskaar gathering',
-    text: 'The Vasant Shobha Foundation was established with the mission to provide quality education to people of all ages. We believe in the power of education to transform lives and communities, fostering opportunities for growth, empowerment, and societal advancement. Through our diverse programs and initiatives, we strive to create a world where knowledge is accessible to all, enabling individuals to reach their full potential and contribute meaningfully to society.',
+    text: 'The Vasant Shobha Foundation was established with the mission to provide quality education to people of all ages. We believe in the power of education to transform lives and communities, creating opportunities for growth, independence, and progress for society. Through our diverse programs and initiatives, we strive to create a world where knowledge is accessible to all, enabling individuals to reach their full potential and contribute meaningfully to society.',
   },
   {
     id: 'vision',
@@ -14,7 +14,7 @@ export const CHAPTERS = [
     title: 'Teachers who come from the community',
     photo: 'https://i.imgur.com/dHCDgPv.jpeg',
     alt: 'A community gathering seated together outdoors at a temple courtyard in Mul',
-    text: 'Our dedicated team of educators and volunteers, many of whom hail from similar backgrounds as those we serve, bring a unique perspective and deep understanding of the challenges faced by our community members. They serve as mentors and role models, inspiring students to reach their full potential despite any obstacles they may encounter. This shared connection creates a supportive environment where individuals feel valued and empowered to pursue their educational goals.',
+    text: 'Our dedicated team of educators and volunteers, many of whom hail from similar backgrounds as those we serve, bring a unique perspective and deep understanding of the challenges faced by our community members. They serve as mentors and role models, inspiring students to reach their full potential despite any obstacles they may encounter. This shared connection creates a supportive environment where individuals feel valued and confident as they pursue their educational goals.',
   },
   {
     id: 'action',
@@ -22,7 +22,7 @@ export const CHAPTERS = [
     title: 'Working alongside local partners',
     photo: 'https://i.imgur.com/eHG5ICP.jpeg',
     alt: 'Students and teachers at the career and study guidance panel at Nav Bharat Vidyalay, Mul',
-    text: 'We partner with local schools, community centers, and other organizations to offer a variety of educational opportunities. Together, we develop innovative initiatives tailored to the specific needs of each group, fostering a culture of lifelong learning and empowerment. Additionally, these partnerships enable us to leverage resources and expertise, maximizing the impact of our educational efforts and creating lasting change in the communities we serve.',
+    text: 'We partner with local schools, community centers, and other organizations to offer a variety of educational opportunities. Together, we develop innovative initiatives tailored to the specific needs of each group, building a culture of lifelong learning. Additionally, these partnerships enable us to share resources and expertise, maximizing the impact of our educational efforts and creating lasting change in the communities we serve.',
   },
 ];
 

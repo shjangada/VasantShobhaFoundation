@@ -126,7 +126,7 @@ function WhatWeDo({ events, classes }) {
         </div>
 
         <div className="wwd__block">
-          <div className="wwd__label"><h3>Classes</h3><p>We offer a diverse range of enriching and engaging courses designed to enhance your skills, spark creativity, and foster a love for lifelong learning.</p><Link className="link-arrow" to="/classes">Classes <Arrow /></Link></div>
+          <div className="wwd__label"><h3>Classes</h3><p>We offer a diverse range of enriching and engaging courses designed to enhance your skills, spark creativity, and grow a love of learning.</p><Link className="link-arrow" to="/classes">Classes <Arrow /></Link></div>
           <ul className="wwd__classes">
             {classes.map((c) => (
               <li key={c.id}>

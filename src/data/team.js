@@ -5,7 +5,7 @@ import { loadCsv, slugify } from './csv';
 export const PULL_QUOTES = {
   'Megha Jangada': 'Motivated by her family’s example, Megha established the Vasant Shobha Foundation with the goal of impacting communities positively.',
   'Mangala Satish Sunkarwar': "Mangala's journey from an accomplished student-athlete to a respected educator and community leader reflects her lifelong mission of giving back to society and nurturing future generations.",
-  'Smita Shinde': 'She actively contributes to the Bal Sanskar Varga, where she teaches traditional values and shlokas, fostering cultural awareness and spiritual growth among young learners.',
+  'Smita Shinde': 'She actively contributes to the Bal Sanskar Varga, where she teaches traditional values and shlokas, supporting cultural awareness and spiritual growth among young learners.',
   'Rajesh Sawarkar': 'His ongoing dedication to education and community development continues to inspire and impact the lives of many in his community and beyond.',
 };
 
