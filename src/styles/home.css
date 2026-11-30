@@ -198,7 +198,6 @@
   .chapters__tabs { display: flex; align-items: baseline; gap: var(--s-4); margin-bottom: var(--s-4); }
   .chapters__tabs button { background: none; border: 0; padding: 0.55rem 0 0.4rem; min-height: 44px; font: inherit; font-size: var(--fs-eyebrow); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: var(--text-on-dark-soft); border-bottom: 2px solid transparent; transition: color var(--t-base), border-color var(--t-base); }
   .chapters__tabs button.is-active { color: var(--c-marigold); border-color: var(--c-marigold); }
-  .chapters__count { margin-left: auto; font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--text-on-dark-soft); font-variant-numeric: tabular-nums; }
   .chapters__list { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; align-items: stretch; }
   .chapters__list::-webkit-scrollbar { display: none; }
   .chapters__list .chapter { min-height: 0; scroll-snap-align: start; padding: var(--s-4) var(--s-4) var(--s-5); background: var(--c-forest-soft); border: 0; border-radius: var(--r-md); justify-content: flex-start; }
@@ -207,3 +206,22 @@
   .chapter__text { font-size: 1.02rem; line-height: 1.55; }
   .chapter__mobile-img { margin-bottom: var(--s-4); }
 }
+
+/* Spacing around What We Do */
+.how { padding-bottom: var(--s-7); }
+.wwd { padding-top: var(--s-7); padding-bottom: var(--s-8); }
+.wwd__head { margin-bottom: var(--s-7); }
+
+/* Phones: Mission / Vision / Action cards carry no numerals */
+@media (max-width: 860px) { .chapters__list .chapter .eyebrow { display: none; } }
+
+/* Phones: the exhibition row starts centred, the next photograph peeks in, dimmed */
+@media (max-width: 860px) {
+  .exhibit__grid { padding-inline: 9vw; scroll-padding-inline: 9vw; margin-inline: 0; width: 100%; max-width: none; }
+  .exhibit__grid .plate { scroll-snap-align: center; opacity: 0.4; transform: scale(0.95); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); }
+  .exhibit__grid .plate.is-current { opacity: 1; transform: none; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) { .exhibit__grid .plate { opacity: 1; transform: none; } }
+
+/* Elements that slide in from the side start outside their column; clip them so they never widen the page */
+.origins, .places, .how, .doors, .wwd, .now { overflow-x: clip; }

@@ -48,7 +48,7 @@ export const FORMS = {
 };
 
 export function formUrl(base, params = {}) {
-  const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v));
-  const s = q.toString();
-  return s ? `${base}?${s}` : base;
+  // encodeURIComponent (spaces as %20): the form does not decode "+" in pre-filled values.
+  const q = Object.entries(params).filter(([, v]) => v).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
+  return q ? `${base}?${q}` : base;
 }

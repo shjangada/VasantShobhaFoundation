@@ -18,3 +18,18 @@
 .contact .eyebrow { color: var(--c-marigold); } .contact__title { font-size: var(--fs-display); margin-bottom: var(--s-5); letter-spacing: -0.03em; } .contact .lead { color: var(--text-on-dark-soft); }
 .contact__form { position: relative; background: var(--bg); color: var(--text); border-radius: var(--r-md); padding: var(--s-3); } .contact__form iframe { display: block; width: 100%; height: 640px; border: 0; opacity: 0; transition: opacity var(--t-base); } .contact__form iframe.is-ready { opacity: 1; } .contact__form .hint { padding: 0 var(--s-4) var(--s-3); } .contact__form .reg__loading { color: var(--text-soft); }
 @media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; gap: var(--s-6); } }
+
+/* Ways to get involved + vertical rhythm of the page */
+.involved .page-head { padding-bottom: var(--s-6); }
+.ways { padding-bottom: var(--s-8); }
+.ways__list li { border-top: 1px solid var(--border-strong); } .ways__list li:last-child { border-bottom: 1px solid var(--border-strong); }
+.ways__list a { display: grid; grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 6fr) auto; gap: var(--s-5); align-items: center; padding-block: 1.5rem; text-decoration: none; color: var(--heading); transition: background var(--t-base), padding var(--t-base) var(--ease-out); }
+.ways__list a:hover { background: var(--c-sage-soft); padding-inline: 1rem; }
+.ways__num { font-family: var(--font-display); font-style: italic; color: var(--accent); }
+.ways__t { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.1; }
+.ways__d { color: var(--text-soft); max-width: 46ch; }
+@media (hover: none) { .ways__list a:hover { background: none; padding-inline: initial; } }
+@media (max-width: 760px) { .ways__list a { grid-template-columns: 2rem 1fr auto; row-gap: 0.2rem; } .ways__d { grid-column: 2 / 3; } .ways__list .arrow { grid-row: 1; grid-column: 3; } }
+.finder { padding-top: var(--s-7); border-top: 1px solid var(--border-strong); }
+.finder__title { margin-bottom: var(--s-5); }
+.finder__form { border-top: 0; padding-top: 0; }

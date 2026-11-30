@@ -55,7 +55,6 @@ function PersonSheet({ person, onClose }) {
             <p className="eyebrow">{person.position}</p>
             <h2 id="sheet-name" className="psheet__name">{person.name}</h2>
             <p className="person__town">{person.town}</p>
-            {person.badge && <span className="pcard__badge">{person.badge}</span>}
           </div>
         </div>
         {person.quote && <blockquote className="person__quote">{person.quote}</blockquote>}
@@ -74,7 +73,6 @@ function PersonGrid({ people }) {
           <li key={p.id}>
             <button type="button" className="pcard" onClick={() => setOpen(p)} aria-haspopup="dialog">
               <Photo src={p.photo} alt="" sizes="46vw" className="pcard__pic" ratio="4 / 5" position="50% 18%" />
-              {p.badge && <span className="pcard__badge">{p.badge}</span>}
               <span className="pcard__name">{p.name}</span>
               <span className="pcard__role">{p.position}</span>
               <span className="pcard__town">{p.town}</span>

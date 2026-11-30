@@ -137,7 +137,8 @@ export default function Events() {
   const category = params.get('category') || 'All';
   const year = params.get('year') || 'All';
   const q = params.get('q') || '';
-  const group = ['date', 'photos'].includes(params.get('by')) ? params.get('by') : 'activity';
+  const gallery = params.get('view') === 'gallery' || params.get('by') === 'photos';
+  const group = params.get('by') === 'date' ? 'date' : 'activity';
   const startAt = Number(params.get('photo')) || 0;
 
   const setParam = (key, value, def = 'All') => {
@@ -230,14 +231,22 @@ export default function Events() {
             <div className="controls">
               <div className="field controls__search">
                 <label htmlFor="ev-search">Search events</label>
-                <input id="ev-search" type="search" className="input" placeholder="Search events..." value={q} onChange={(e) => setParam('q', e.target.value, '')} />
+                <input id="ev-search" type="search" className="input" placeholder="“Temple Cleanliness Campaign”" value={q} onChange={(e) => setParam('q', e.target.value, '')} />
               </div>
+              {!gallery && (
+                <div className="field">
+                  <span className="label" id="grp-label">Sort by</span>
+                  <div className="seg" role="group" aria-labelledby="grp-label">
+                    <button type="button" aria-pressed={group === 'activity'} onClick={() => setParam('by', 'activity', 'activity')}>Activity</button>
+                    <button type="button" aria-pressed={group === 'date'} onClick={() => setParam('by', 'date', 'activity')}>Date</button>
+                  </div>
+                </div>
+              )}
               <div className="field">
-                <span className="label" id="grp-label">Sort by</span>
-                <div className="seg" role="group" aria-labelledby="grp-label">
-                  <button type="button" aria-pressed={group === 'activity'} onClick={() => setParam('by', 'activity', 'activity')}>Activity</button>
-                  <button type="button" aria-pressed={group === 'date'} onClick={() => setParam('by', 'date', 'activity')}>Date</button>
-                  <button type="button" aria-pressed={group === 'photos'} onClick={() => setParam('by', 'photos', 'activity')}>Photographs</button>
+                <span className="label" id="view-label">View</span>
+                <div className="seg" role="group" aria-labelledby="view-label">
+                  <button type="button" aria-pressed={!gallery} onClick={() => { const n = new URLSearchParams(params); n.delete('view'); if (n.get('by') === 'photos') n.delete('by'); setParams(n, { replace: true }); }}>Events</button>
+                  <button type="button" aria-pressed={gallery} onClick={() => setParam('view', 'gallery', '')}>Gallery</button>
                 </div>
               </div>
               <div className="field controls__chips">
@@ -256,11 +265,11 @@ export default function Events() {
               </div>
             </div>
 
-            {(group === 'photos' ? filtered.length === 0 : groups.length === 0) && (
+            {(gallery ? filtered.length === 0 : groups.length === 0) && (
               <div className="empty"><p className="empty__title">No events match this filter.</p><button type="button" className="btn btn--sm btn--ghost" onClick={() => setParams({}, { replace: true })}>Clear filters</button></div>
             )}
-            {group === 'photos' && filtered.length > 0 && (
-              <ul className="photowall" aria-label="Photographs from past events">
+            {gallery && filtered.length > 0 && (
+              <ul className="photowall" aria-label="Gallery of photographs from past events">
                 {allPhotos.map(({ e, p, n }) => (
                   <li key={`${e.slug}-${n}`} className="photowall__item">
                     <Link to={`/events/${e.slug}?${new URLSearchParams({ ...Object.fromEntries(params), photo: n })}`} className="photowall__link">
@@ -271,7 +280,7 @@ export default function Events() {
                 ))}
               </ul>
             )}
-            {group !== 'photos' && groups.map((g) => (
+            {!gallery && groups.map((g) => (
               <section key={g.key} className="egroup" aria-label={g.label}>
                 <h3 className="egroup__title">{g.label}<span className="count-pill">{g.items.length}</span></h3>
                 <div className="masonry">{g.items.map((e, n) => <EventCard key={e.slug} event={e} size={n % 5 === 0 ? 'l' : 'm'} />)}</div>

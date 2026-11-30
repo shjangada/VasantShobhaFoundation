@@ -90,7 +90,7 @@ function Welcome() {
       <div className="wrap origins__grid">
         <div className="origins__text" ref={ref}>
           <p className="eyebrow reveal">Our Story</p>
-          <h2 id="origins-title" className="origins__lead reveal" style={{ '--d': '60ms' }}>
+          <h2 id="origins-title" className="origins__lead reveal reveal--left" style={{ '--d': '60ms' }}>
             Jamni had no school and <em>no teacher.</em>
           </h2>
           <div className="prose reveal" style={{ '--d': '140ms' }}>
@@ -163,7 +163,6 @@ function Chapters() {
         </div>
         <div className="chapters__tabs" role="group" aria-label="Mission, vision and action">
           {CHAPTERS.map((c, i) => <button key={c.id} type="button" className={i === active ? 'is-active' : ''} aria-pressed={i === active} onClick={() => goTo(i)}>{c.label}</button>)}
-          <span className="chapters__count" aria-hidden="true">{String(active + 1).padStart(2, '0')} / {String(CHAPTERS.length).padStart(2, '0')}</span>
         </div>
         <div className="chapters__list" ref={listRef}>
           <h2 id="chapters-title" className="visually-hidden">Mission, vision and action</h2>
@@ -209,10 +208,10 @@ function HowWeWork({ events }) {
   return (
     <section className="section how" aria-labelledby="how-title">
       <div className="wrap how__grid" ref={ref}>
-        <h2 id="how-title" className="how__title reveal">How We Work</h2>
+        <h2 id="how-title" className="how__title reveal reveal--left">How We Work</h2>
         <ol className="how__list">
           {HOW.map((h, i) => (
-            <li key={h.label} className="how__item reveal" style={{ '--d': `${100 + i * 90}ms` }}>
+            <li key={h.label} className={`how__item reveal ${i % 2 ? 'reveal--right' : 'reveal--left'}`} style={{ '--d': `${100 + i * 90}ms` }}>
               <span className="how__num">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <p className="eyebrow">{h.label}</p>
@@ -315,12 +314,12 @@ function Places({ events, classes }) {
   return (
     <section className="section places" aria-labelledby="places-title">
       <div className="wrap" ref={head}>
-        <h2 id="places-title" className="places__title reveal">Where We Work</h2>
+        <h2 id="places-title" className="places__title reveal reveal--left">Where We Work</h2>
       </div>
       <ol className="places__list">
         {rows.map((r, i) => (
           <li key={r.name} className={`place ${i % 2 ? 'is-flipped' : ''}`}>
-            <PlaceRow r={r} />
+            <PlaceRow r={r} flip={i % 2 === 1} />
           </li>
         ))}
       </ol>
@@ -328,12 +327,12 @@ function Places({ events, classes }) {
   );
 }
 
-function PlaceRow({ r }) {
+function PlaceRow({ r, flip }) {
   const ref = useReveal({ threshold: 0.15 });
   return (
     <div className="wrap place__grid" ref={ref}>
       <div className="place__text">
-        <h3 className="place__name reveal">{r.name}{r.sub && <>{' '}<small className="place__sub">{r.sub}</small></>}</h3>
+        <h3 className={`place__name reveal ${flip ? 'reveal--right' : 'reveal--left'}`}>{r.name}{r.sub && <>{' '}<small className="place__sub">{r.sub}</small></>}</h3>
         <p className="place__stats reveal" style={{ '--d': '80ms' }}>
           {r.cls.length > 0 && <span><b>{r.cls.length}</b> {r.cls.length === 1 ? 'class' : 'classes'}</span>}
           <span><b>{r.evs.length}</b> {r.evs.length === 1 ? 'event' : 'events'}</span>
@@ -357,13 +356,33 @@ const PLATES = [
 
 function Exhibition({ events }) {
   const head = useReveal();
+  const gridRef = useRef(null);
+  const [current, setCurrent] = useState(0);
+  // Phones: the row is a swipeable carousel. Track which photograph is centred so the others can be dimmed.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return undefined;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf || !window.matchMedia('(max-width: 860px)').matches) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const mid = grid.scrollLeft + grid.clientWidth / 2;
+        let best = 0; let bestDist = Infinity;
+        [...grid.children].forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bestDist) { bestDist = d; best = i; } });
+        setCurrent(best);
+      });
+    };
+    grid.addEventListener('scroll', onScroll, { passive: true });
+    return () => { grid.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, []);
   const frames = PLATES.map((p, n) => {
     const e = events.find((x) => x.title === p.t);
     return e ? { ...p, n: n + 1, e, src: e.photos[p.i] || e.photo } : null;
   }).filter(Boolean);
   const [first, ...rest] = frames;
-  const Plate = ({ f }) => (
-    <figure className={`plate plate--${f.cls}`}>
+  const Plate = ({ f, isCurrent }) => (
+    <figure className={`plate plate--${f.cls} ${isCurrent ? 'is-current' : ''}`}>
       <Link to={`/events/${f.e.slug}`} className="plate__link">
         <Photo src={f.src} alt={f.alt} sizes={f.cls === 'full' ? '100vw' : '(min-width: 960px) 55vw, 92vw'} className="plate__photo" parallax />
       </Link>
@@ -373,11 +392,11 @@ function Exhibition({ events }) {
   return (
     <section className="exhibit" aria-labelledby="exhibit-title">
       <div className="wrap exhibit__head" ref={head}>
-        <h2 id="exhibit-title" className="reveal">Past Events</h2>
+        <h2 id="exhibit-title" className="reveal">Recent Events</h2>
         <Link className="link-arrow reveal" to="/events">All {events.filter((e) => !e.upcoming).length} events <Arrow /></Link>
       </div>
       {first && <Plate f={first} />}
-      <div className="wrap exhibit__grid">{rest.map((f) => <Plate key={f.n} f={f} />)}</div>
+      <div className="wrap exhibit__grid" ref={gridRef}>{rest.map((f, i) => <Plate key={f.n} f={f} isCurrent={i === current} />)}</div>
     </section>
   );
 }
@@ -393,10 +412,10 @@ function Doors() {
   return (
     <section className="section doors" aria-labelledby="doors-title">
       <div className="wrap" ref={ref}>
-        <h2 id="doors-title" className="doors__title reveal">Get Involved</h2>
+        <h2 id="doors-title" className="doors__title reveal reveal--left">Get Involved</h2>
         <ul className="doors__list">
           {doors.map((d, i) => (
-            <li key={d.to} className="reveal" style={{ '--d': `${100 + i * 80}ms` }}>
+            <li key={d.to} className="reveal reveal--right" style={{ '--d': `${100 + i * 80}ms` }}>
               <Link to={d.to}><span className="doors__num">{String(i + 1).padStart(2, '0')}</span><span className="doors__t">{d.t}</span><span className="doors__d">{d.d}</span><Arrow /></Link>
             </li>
           ))}

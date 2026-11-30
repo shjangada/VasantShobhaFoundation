@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Arrow } from '../components/Motifs';
 import { useReveal } from '../hooks/motion';
 import { useAsync } from '../hooks/useAsync';
@@ -7,7 +7,7 @@ import { useIframeStatus } from '../hooks/useIframeStatus';
 import { usePageMeta, SITE } from '../hooks/page';
 import { loadClasses, scheduleLabel } from '../data/classes';
 import { geocode, GeocodeError } from '../data/geocode';
-import { FORMS } from '../data/site';
+import { FORMS, formUrl } from '../data/site';
 import '../styles/involved.css';
 
 const MapView = lazy(() => import('../components/MapView'));
@@ -37,6 +37,30 @@ function useResolvedClasses() {
   }, [data]);
   const classes = useMemo(() => (data || []).map((c) => ({ ...c, lonLat: c.lonLat || extra[c.id] || null })), [data, extra]);
   return { classes, status };
+}
+
+function Ways() {
+  const ref = useReveal();
+  const items = [
+    { to: '/classes', t: 'Join a class', d: 'Sign up for a class that has open spaces.' },
+    { to: '/events', t: 'Come to an event', d: 'See what is coming up, and look through past events.' },
+    { to: '/involved?interest=help#contact', t: 'Teach or volunteer', d: 'Send us a message about how you would like to help.' },
+    { to: '/involved#contact', t: 'Ask a question', d: 'Feel free to send us a message and we will get back to you as soon as possible.' },
+  ];
+  return (
+    <section className="ways" aria-labelledby="ways-title">
+      <div className="wrap" ref={ref}>
+        <h2 id="ways-title" className="visually-hidden">Ways to get involved</h2>
+        <ol className="ways__list">
+          {items.map((w, i) => (
+            <li key={w.t} className="reveal" style={{ '--d': `${i * 70}ms` }}>
+              <Link to={w.to}><span className="ways__num">{String(i + 1).padStart(2, '0')}</span><span className="ways__t">{w.t}</span><span className="ways__d">{w.d}</span><Arrow /></Link>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
 }
 
 function Finder() {
@@ -147,9 +171,16 @@ function Finder() {
   );
 }
 
+const INTERESTS = {
+  help: 'I would like to teach or volunteer with the foundation.',
+};
+
 function Contact() {
   const ref = useReveal();
-  const { loaded, slow, onLoad } = useIframeStatus(FORMS.contact);
+  const [params] = useSearchParams();
+  const interest = params.get('interest');
+  const formSrc = formUrl(FORMS.contact, interest && INTERESTS[interest] ? { message: INTERESTS[interest] } : {});
+  const { loaded, slow, onLoad } = useIframeStatus(formSrc);
   return (
     <section id="contact" className="contact on-dark" aria-labelledby="contact-title">
       <div className="wrap contact__grid" ref={ref}>
@@ -159,9 +190,9 @@ function Contact() {
         </div>
         <div className="contact__form reveal" style={{ '--d': '200ms' }}>
           {!loaded && !slow && <div className="reg__loading" role="status"><span className="spinner" aria-hidden="true" />Loading…</div>}
-          {slow && <div className="reg__loading" role="alert"><p>We could not load the contact form here.</p><a className="btn btn--sm" href={FORMS.contact} target="_blank" rel="noopener noreferrer">Open the form in a new tab</a><p>You can also email <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p></div>}
-          {!slow && <iframe src={FORMS.contact} loading="lazy" title="Contact form" onLoad={onLoad} className={loaded ? 'is-ready' : ''} allow="" />}
-          <p className="hint">If the form does not load, <a className="link" href={FORMS.contact} target="_blank" rel="noopener noreferrer">open it in a new tab</a>.</p>
+          {slow && <div className="reg__loading" role="alert"><p>We could not load the contact form here.</p><a className="btn btn--sm" href={formSrc} target="_blank" rel="noopener noreferrer">Open the form in a new tab</a><p>You can also email <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p></div>}
+          {!slow && <iframe key={formSrc} src={formSrc} loading="lazy" title="Contact form" onLoad={onLoad} className={loaded ? 'is-ready' : ''} allow="" />}
+          <p className="hint">If the form does not load, <a className="link" href={formSrc} target="_blank" rel="noopener noreferrer">open it in a new tab</a>.</p>
         </div>
       </div>
     </section>
@@ -176,6 +207,7 @@ export default function GetInvolved() {
       <header className="page-head wrap" ref={head}>
         <h1 className="page-title">Get Involved</h1>
       </header>
+      <Ways />
       <Finder />
       <Contact />
     </main>

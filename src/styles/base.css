@@ -247,3 +247,10 @@ a[target='_blank'] { overflow-wrap: anywhere; }
   .on-dark .btn:active { color: var(--c-forest-deep); border-color: var(--c-marigold); }
   .chip:active { background: rgba(31, 58, 46, 0.12); }
 }
+
+/* Phones only: a few headings slide in from the side as you scroll (everything else keeps the quiet rise) */
+@media (max-width: 700px) {
+  .js .reveal--left { transform: translateX(-46px); }
+  .js .reveal--right { transform: translateX(46px); }
+  .js .reveal--left.is-in, .js .reveal--right.is-in, .js .is-in .reveal--left, .js .is-in .reveal--right { transform: none; }
+}

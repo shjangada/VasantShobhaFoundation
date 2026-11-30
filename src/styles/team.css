@@ -46,4 +46,3 @@
 .psheet__name { font-size: var(--fs-h3); line-height: 1.1; }
 .psheet .person__quote { font-size: 1.15rem; margin-bottom: var(--s-4); }
 .psheet .bio__text p { max-width: none; }
-.pcard__badge { justify-self: start; margin-top: 0.2rem; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); background: var(--c-sage-soft); color: var(--c-forest); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; }

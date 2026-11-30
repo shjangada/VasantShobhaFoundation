@@ -144,7 +144,7 @@ export default function Classes() {
       <section className="wrap directory" aria-labelledby="dir-title">
         <h2 id="dir-title" className="visually-hidden">Class directory</h2>
         <div className="filters" role="search" aria-label="Filter classes">
-          <div className="field filters__q"><label htmlFor="cls-q">Search classes</label><input id="cls-q" type="search" className="input" placeholder="Search classes..." value={q} onChange={(e) => set('q', e.target.value)} /></div>
+          <div className="field filters__q"><label htmlFor="cls-q">Search classes</label><input id="cls-q" type="search" className="input" placeholder="“Meditation”" value={q} onChange={(e) => set('q', e.target.value)} /></div>
           <div className="field"><label htmlFor="cls-sort">Sort By</label>
             <select id="cls-sort" className="select" value={sort} onChange={(e) => set('sort', e.target.value, 'schedule')}>
               <option value="schedule">Time</option><option value="location">Location</option><option value="availability">Availability</option><option value="age">Age Group</option>

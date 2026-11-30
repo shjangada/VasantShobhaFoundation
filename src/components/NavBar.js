@@ -45,22 +45,18 @@ function isActive(l, pathname, hash) {
 export default function NavBar() {
   const { pathname, hash } = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [menu, setMenu] = useState(false);
   const { t } = useI18n();
 
   useEffect(() => { setMenu(false); }, [pathname, hash]);
 
   useEffect(() => {
-    let last = window.scrollY;
     let raf = 0;
     const on = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const y = window.scrollY;
-        setScrolled(y > 12);
-        if (Math.abs(y - last) > 8) { setHidden(y > last && y > 480); last = y; }
+        setScrolled(window.scrollY > 12);
       });
     };
     on();
@@ -69,7 +65,7 @@ export default function NavBar() {
   }, []);
 
   return (
-    <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${hidden && !menu ? 'is-hidden' : ''}`} onFocus={() => setHidden(false)}>
+    <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav__inner">
         <Link to="/" className="brand">
           <span className="brand__mark"><img src={NavMark} alt="" width="40" height="40" /></span>
