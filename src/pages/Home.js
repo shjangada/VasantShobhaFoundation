@@ -38,7 +38,6 @@ function Hero() {
           <div className="hero__arch">
             <Photo src={HERO_EMBLEM} alt="The Vasant Shobha Foundation emblem: a tree of learning rising from an open book and a lotus" sizes="(min-width: 960px) 40vw, 90vw" eager fit="contain" className="hero__photo" />
           </div>
-          <Photo src="https://i.imgur.com/R56hfXl.jpeg" alt="Children playing harmonium and tabla at a Baal-Sanskaar presentation" sizes="(min-width: 960px) 22vw, 50vw" eager className="hero__snap" ratio="4 / 3" />
           <Seal className="hero__seal" />
         </div>
       </div>
@@ -94,9 +93,9 @@ function Welcome() {
             Jamni had no school and <em>no teacher.</em>
           </h2>
           <div className="prose reveal" style={{ '--d': '140ms' }}>
-            <p>Mrs. Shobha Chaware began her teaching career in her hometown of Jamni, which lacked both. She went on to teach for 37 years in Mul, where she specialized in science and organized fairs for the entire school. She taught other members of her community to read and write, and she has even taught Marathi to children in America during visits.</p>
+            <p>Mrs. Shobha Chaware began her teaching career in her hometown of Jamni, which lacked both. To get to a school, she had to walk several kilometres through water, because there were no roads. She went on to teach for 37 years in Mul, where she specialized in science and organized fairs for the entire school. The community members she taught to read and write were people who were unable to go to school, and she has even taught Marathi to children in America during visits.</p>
             <p>Her family gave the foundation its start. Mrs. Chaware and Mr. Vasantrao Chaware, a doctor, devoted their lives to community service in education and health. Their daughter, Megha Jangada, began teaching computer workshops in Mul in 1995, and years later started the Vasant Shobha Foundation, motivated by her family’s example. Her brother, Dr. Rajesh Vasantrao Chaware, carries that example forward.</p>
-            <p>Today the work belongs to a whole team. Mangala Satish Sunkarwar, a retired headmistress, teaches young girls to read and write and teaches drawing and painting. Rashmi Adkine leads the Baal Sanskar Varga in Mul, and Smita Shinde teaches traditional values and shlokas there. Teachers and volunteers in Mul, Chandrapur, and Nagpur carry the classes and events.</p>
+            <p>Today the work belongs to a whole team. Smita Shinde teaches traditional values and shlokas in the Baal Sanskar Varga, which Rashmi Adkine leads in Mul. Mangala Satish Sunkarwar, a retired headmistress, teaches young girls to read and write and teaches drawing and painting. Teachers and volunteers in Mul, Chandrapur, and Nagpur carry the classes and events.</p>
             <Link className="link-arrow" to="/team">Meet the whole team <Arrow /></Link>
           </div>
         </div>
@@ -259,6 +258,9 @@ function WhatWeDo({ events, classes }) {
   );
 }
 
+/** Different spellings of the same venue in the event records. */
+const VENUE_ALIASES = { 'Durga Mandir': 'Durga Maata Mandir' };
+
 const PLACES = [
   { name: 'Mul', match: /\bMul\b/i, photoOf: 'Temple Cleanliness Campaign', alt: 'Volunteers and children after a temple cleanliness campaign in Mul' },
   { name: 'Chandrapur', match: /Chandrapur/i, photoOf: "Women's Day (Mahila Din) Program & Rangoli Competition", alt: 'Women and girls gathered for Mahila Din in Chandrapur' },
@@ -269,10 +271,14 @@ const PLACES = [
 function Places({ events, classes }) {
   const head = useReveal();
   const rows = PLACES.map((p) => {
-    const evs = events.filter((e) => !e.upcoming && p.match.test(e.location));
+    // "Chandrapur road" is a street in Mul, not the city, so it must not count toward Chandrapur.
+    const evs = events.filter((e) => !e.upcoming && p.match.test(e.location.replace(/Chandrapur road/gi, 'road')));
     const cls = classes.filter((c) => p.match.test(c.location));
-    const venues = [...new Set(evs.map((e) => e.location.split(',')[0].trim()).filter((v) => !p.match.test(v) || /Mandal|Mandir|Temple|Center|Home|Vidyalay/i.test(v)))];
-    const photo = (events.find((e) => e.title === p.photoOf && p.match.test(e.location)) || evs[0])?.photo;
+    const venues = [...new Set(evs
+      .map((e) => e.location.split(',')[0].trim())
+      .filter((v) => !/^(Mul|Chandrapur|Chikhli|Nagpur|Edison)$/i.test(v))
+      .map((v) => VENUE_ALIASES[v] || v))];
+    const photo = (events.find((e) => e.title === p.photoOf && p.match.test(e.location.replace(/Chandrapur road/gi, 'road'))) || evs[0])?.photo;
     return { ...p, evs, cls, venues, photo };
   });
   return (
@@ -296,7 +302,7 @@ function PlaceRow({ r }) {
   return (
     <div className="wrap place__grid" ref={ref}>
       <div className="place__text">
-        <h3 className="place__name reveal">{r.name}{r.sub && <small className="place__sub">{r.sub}</small>}</h3>
+        <h3 className="place__name reveal">{r.name}{r.sub && <>{' '}<small className="place__sub">{r.sub}</small></>}</h3>
         <p className="place__stats reveal" style={{ '--d': '80ms' }}>
           {r.cls.length > 0 && <span><b>{r.cls.length}</b> {r.cls.length === 1 ? 'class' : 'classes'}</span>}
           <span><b>{r.evs.length}</b> {r.evs.length === 1 ? 'event' : 'events'}</span>
