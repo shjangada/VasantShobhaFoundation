@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
@@ -13,13 +13,15 @@ const GetInvolved = lazy(() => import('./pages/GetInvolved'));
 /** Scroll to top on navigation (but not when only an event dialog opens), or to a #hash target. */
 function ScrollManager() {
   const { pathname, hash } = useLocation();
+  // New pages open at the top. This must be instant (the site uses smooth scrolling globally, and a smooth
+  // scroll started on a tall page gets clamped to the footer when the next, shorter page replaces it).
+  useLayoutEffect(() => {
+    if (!hash && !pathname.startsWith('/events/')) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, hash]);
   useEffect(() => {
-    if (hash) {
-      const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
-      return () => clearTimeout(t);
-    }
-    if (!pathname.startsWith('/events/')) window.scrollTo(0, 0);
-    return undefined;
+    if (!hash) return undefined;
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    return () => clearTimeout(t);
   }, [pathname, hash]);
   return null;
 }
