@@ -4,7 +4,7 @@ export const SITE = {
   name: 'Vasant Shobha Foundation',
   url: 'https://vasantshobha.org',
   email: 'info@vasantshobha.org',
-  footerEmail: 'info@vasantshobhafoundation.org',
+  instagram: 'https://www.instagram.com/vasantshobhafoundation/',
   defaultImage: 'https://vasantshobha.org/social-card.jpg',
 };
 
