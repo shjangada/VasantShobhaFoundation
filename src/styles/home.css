@@ -13,8 +13,8 @@
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .hero__art { position: relative; justify-self: end; width: min(100%, 470px); padding: 0 0 0 0; }
 .hero__dots { position: absolute; left: 7%; top: -5%; width: 100%; height: auto; z-index: 0; --p: 1; }
-.hero__arch { position: relative; z-index: 1; aspect-ratio: 3 / 4.15; border-radius: var(--arch); overflow: hidden; box-shadow: var(--shadow-lift); }
-.hero__photo { position: absolute; inset: 0; }
+.hero__arch { position: relative; z-index: 1; aspect-ratio: 3 / 4.15; border-radius: var(--arch); overflow: hidden; box-shadow: var(--shadow-lift); background: var(--c-sage); }
+.hero__photo { position: absolute; inset: 9% 6% 6%; background: none; }
 .hero__photo img { transform: scale(calc(1.02 + var(--p) * 0.22)) translateY(calc(var(--p) * 28px)); transition: none; will-change: transform; }
 .hero__seal { position: absolute; z-index: 2; left: -17%; bottom: 9%; width: clamp(110px, 15vw, 168px); filter: drop-shadow(0 12px 22px rgba(21, 40, 31, .25)); }
 .hero__caption { position: absolute; z-index: 2; right: 0; bottom: -2.2rem; margin: 0; font-size: 0.8rem; color: var(--text-soft); max-width: 28ch; text-align: right; }
@@ -37,11 +37,14 @@
 .origins__gloss { color: var(--accent); font-weight: 700; font-size: 0.95rem; margin-block: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--border); }
 .origins__art { position: relative; min-height: 480px; }
 .origins__path { position: absolute; width: 86%; right: -4%; top: -8%; }
+.origins__main { width: 68%; margin: 0 0 0 auto; border-radius: var(--arch); box-shadow: var(--shadow-soft); }
+.origins__quote { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.4; color: var(--heading); max-width: 34ch; margin-bottom: var(--s-5); }
+.hero__deva { font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); color: var(--accent); margin: 0 0 var(--s-5); }
 .origins__portrait { position: relative; width: 68%; margin: 0 0 0 auto; }
 .origins__portrait-img { border-radius: var(--arch); box-shadow: var(--shadow-soft); }
 .origins__portrait figcaption { display: grid; justify-items: end; text-align: right; margin-top: var(--s-3); font-size: 0.85rem; color: var(--text-soft); } .origins__portrait strong { color: var(--heading); font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; }
 .origins__inset { position: absolute; width: 52%; left: 0; bottom: -6%; border: 8px solid var(--bg); border-radius: var(--r-sm); box-shadow: var(--shadow-soft); transform: translateY(calc((var(--p, .5) - .5) * -40px)); }
-@media (max-width: 860px) { .origins__grid { grid-template-columns: 1fr; gap: var(--s-7); } .origins__art { min-height: 0; padding-bottom: 24%; } .origins__portrait { width: 72%; } .origins__inset { width: 44%; bottom: -2%; left: 0; } }
+@media (max-width: 860px) { .origins__grid { grid-template-columns: 1fr; gap: var(--s-7); } .origins__art { min-height: 0; padding-bottom: 24%; } .origins__main { width: 72%; } .origins__inset { width: 44%; bottom: -2%; left: 0; } }
 
 /* ===== Mission / Vision / Action — sticky narrative ===== */
 .chapters { border-radius: 50% 50% 0 0 / clamp(48px, 9vw, 140px) clamp(48px, 9vw, 140px) 0 0; padding-block: calc(var(--s-9) + 2vw) var(--s-9); }
@@ -54,7 +57,7 @@
 .chapters__dots li { padding-bottom: 6px; border-bottom: 2px solid transparent; transition: color var(--t-base), border-color var(--t-base); } .chapters__dots li.is-active { color: var(--c-marigold); border-color: var(--c-marigold); }
 .chapter { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--s-6); }
 .chapter .eyebrow { color: var(--c-marigold); }
-.chapter__title { font-size: var(--fs-h2); margin-bottom: var(--s-5); max-width: 15ch; letter-spacing: -0.025em; }
+.chapter__title { font-size: var(--fs-display); margin-bottom: var(--s-5); max-width: 15ch; letter-spacing: -0.025em; }
 .chapter__text { font-size: var(--fs-lead); line-height: 1.6; color: var(--text-on-dark-soft); max-width: 46ch; margin: 0; }
 .chapter__mobile-img { display: none; border-radius: var(--r-md); margin-bottom: var(--s-5); }
 @media (max-width: 860px) {

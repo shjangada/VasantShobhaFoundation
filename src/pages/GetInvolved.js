@@ -18,7 +18,7 @@ const km = (a, b) => {
   const h = Math.sin(r(la2 - la1) / 2) ** 2 + Math.cos(r(la1)) * Math.cos(r(la2)) * Math.sin(r(lo2 - lo1) / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
 };
-const RADII = [['', 'Any distance'], ['25', 'Within 25 km'], ['50', 'Within 50 km'], ['100', 'Within 100 km'], ['250', 'Within 250 km'], ['1000', 'Within 1,000 km']];
+const RADII = [['', 'All'], ['25', '25 km'], ['50', '50 km'], ['100', '100 km'], ['250', '250 km'], ['1000', '1000 km']];
 
 function useResolvedClasses() {
   const { data, status } = useAsync(loadClasses, []);
@@ -58,6 +58,7 @@ function Finder() {
     catch (err) { if (err instanceof GeocodeError) setError(err.message); else setError('Something went wrong while searching. Please try again.'); setUser(null); }
     finally { setBusy(false); }
   };
+  // eslint-disable-next-line no-unused-vars
   const locate = () => {
     if (!navigator.geolocation) { setError('Your browser can’t share your location. Type a town or postal code instead.'); return; }
     setBusy(true); setError('');
@@ -91,18 +92,17 @@ function Finder() {
   return (
     <section className="finder" aria-labelledby="finder-title">
       <div className="wrap">
-        <p className="eyebrow">Find a class near you</p>
-        <h2 id="finder-title" className="finder__title">Where we teach.</h2>
+        <h2 id="finder-title" className="finder__title">Find Classes Near You</h2>
         <form className="finder__form" onSubmit={search} noValidate>
           <div className="field finder__q">
-            <label htmlFor="f-q">Town, city or postal code</label>
-            <input id="f-q" className="input" type="search" autoComplete="postal-code" placeholder="e.g. Nagpur, or 08817" value={query} onChange={(e) => setQuery(e.target.value)} aria-describedby="f-err" aria-invalid={Boolean(error)} />
+            <label htmlFor="f-q">Zip Code</label>
+            <input id="f-q" className="input" type="search" autoComplete="postal-code" placeholder="Enter Zip Code" value={query} onChange={(e) => setQuery(e.target.value)} aria-describedby="f-err" aria-invalid={Boolean(error)} />
           </div>
-          <div className="field"><label htmlFor="f-r">Distance</label><select id="f-r" className="select" value={radius} onChange={(e) => setRadius(e.target.value)}>{RADII.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
-          <div className="finder__go"><button className="btn" type="submit" disabled={busy}>{busy ? 'Searching…' : 'Search'}</button><button type="button" className="btn btn--ghost" onClick={locate} disabled={busy}>Use my location</button></div>
-          <div className="field finder__chips"><span className="label" id="f-age">For</span>
+          <div className="field"><label htmlFor="f-r">Radius in km</label><select id="f-r" className="select" value={radius} onChange={(e) => setRadius(e.target.value)}>{RADII.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
+          <div className="finder__go"><button className="btn" type="submit" disabled={busy}>{busy ? 'Searching…' : 'Search'}</button></div>
+          <div className="field finder__chips"><span className="label" id="f-age">Age Group</span>
             <div className="chips" role="group" aria-labelledby="f-age">
-              <button type="button" className="chip" aria-pressed={age === 'All'} onClick={() => setAge('All')}>Everyone</button>
+              <button type="button" className="chip" aria-pressed={age === 'All'} onClick={() => setAge('All')}>All Ages</button>
               {ages.map((a) => <button key={a} type="button" className="chip" aria-pressed={age === a} onClick={() => setAge(a)}>{a}</button>)}
             </div></div>
         </form>
@@ -114,9 +114,9 @@ function Finder() {
         {status === 'ready' && (
           <div className="finder__grid">
             <div className="finder__results" ref={listRef}>
-              <p className="finder__count" role="status" aria-live="polite"><strong>{results.length}</strong> {results.length === 1 ? 'class' : 'classes'}{user ? ` near ${user.label.split(',')[0]}` : ' in total'}</p>
+              <p className="finder__count" role="status" aria-live="polite"><strong>{results.length}</strong> {results.length === 1 ? 'class' : 'classes'}</p>
               {results.length === 0 ? (
-                <div className="empty"><p className="empty__title">No classes within that distance.</p><p>Try a larger distance, or <Link to="/involved#contact" className="link">write to us</Link> — we may be able to help you start something near you.</p></div>
+                <div className="empty"><p className="empty__title">No classes within that radius.</p></div>
               ) : (
                 <ul>
                   {results.map((c) => (
@@ -126,7 +126,7 @@ function Finder() {
                         <span className="res__meta">{c.ageGroup} · {place(c)} · {scheduleLabel(c)}</span>
                         {c.distance != null && <span className="res__dist">{c.distance < 10 ? c.distance.toFixed(1) : Math.round(c.distance)} km</span>}
                       </button>
-                      <Link className="res__go" to={`/classes?q=${encodeURIComponent(c.name)}&place=${encodeURIComponent(place(c))}`} aria-label={`View class: ${c.name} in ${place(c)}`}>View class <Arrow /></Link>
+                      <Link className="res__go" to={`/classes?q=${encodeURIComponent(c.name)}&place=${encodeURIComponent(place(c))}`} aria-label={`${c.open ? 'Sign Up' : 'Class Full'}: ${c.name} in ${place(c)}`}>{c.open ? 'Sign Up' : 'Class Full'} <Arrow /></Link>
                     </li>
                   ))}
                 </ul>
@@ -137,7 +137,7 @@ function Finder() {
               <Suspense fallback={<div className="map map--loading" role="status">Loading map…</div>}>
                 <MapView places={places} selectedKey={selectedKey} onSelect={pickKey} user={user?.lonLat || null} />
               </Suspense>
-              <p className="hint">Hold Ctrl or ⌘ and scroll to zoom the map. Map data © OpenStreetMap contributors.</p>
+              <p className="hint">Hold Ctrl or ⌘ and scroll to zoom. Map data © OpenStreetMap contributors.</p>
             </div>
           </div>
         )}
@@ -153,14 +153,13 @@ function Contact() {
     <section id="contact" className="contact on-dark" aria-labelledby="contact-title">
       <div className="wrap contact__grid" ref={ref}>
         <div className="contact__text">
-          <p className="eyebrow reveal">Contact</p>
-          <h2 id="contact-title" className="contact__title reveal" style={{ '--d': '80ms' }}>Write to us.</h2>
-          <p className="lead reveal" style={{ '--d': '160ms' }}>Feel free to send us a message and we will get back to you as soon as possible. You can also email us at <a className="link" href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a></p>
+          <h2 id="contact-title" className="contact__title reveal">Contact</h2>
+          <p className="lead reveal" style={{ '--d': '100ms' }}>Feel free to send us a message and we will get back to you as soon as possible. You can also email us at <a className="link" href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a></p>
         </div>
         <div className="contact__form reveal" style={{ '--d': '200ms' }}>
-          {!loaded && <div className="reg__loading" role="status"><span className="spinner" aria-hidden="true" />Loading the contact form…</div>}
+          {!loaded && <div className="reg__loading" role="status"><span className="spinner" aria-hidden="true" />Loading…</div>}
           <iframe src={FORMS.contact} title="Contact form" onLoad={() => setLoaded(true)} className={loaded ? 'is-ready' : ''} allow="" />
-          <p className="hint">Form not loading? <a className="link" href={FORMS.contact} target="_blank" rel="noopener noreferrer">Open it in a new tab</a>, or email us directly.</p>
+          <p className="hint">If the form does not load, <a className="link" href={FORMS.contact} target="_blank" rel="noopener noreferrer">open it in a new tab</a>.</p>
         </div>
       </div>
     </section>
@@ -168,14 +167,12 @@ function Contact() {
 }
 
 export default function GetInvolved() {
-  usePageMeta({ title: 'Get involved', path: '/involved', description: 'Find Vasant Shobha Foundation classes near you on the map, and get in touch to join, volunteer or ask a question.' });
+  usePageMeta({ title: 'Get involved', path: '/involved', description: 'Find Vasant Shobha Foundation classes near you, and send us a message or email info@vasantshobha.org.' });
   const head = useReveal();
   return (
     <main id="main" className="involved">
       <header className="page-head wrap" ref={head}>
-        <p className="eyebrow reveal">Get involved</p>
-        <h1 className="page-title reveal" style={{ '--d': '70ms' }}>Find your <em>place</em> here.</h1>
-        <p className="lead reveal" style={{ '--d': '140ms' }}>Search for classes close to you, join one, or write to us about teaching and volunteering.</p>
+        <h1 className="page-title reveal">Get Involved</h1>
       </header>
       <Finder />
       <Contact />

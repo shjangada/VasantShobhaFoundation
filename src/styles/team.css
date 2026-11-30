@@ -19,7 +19,7 @@
 .bio__toggle[aria-expanded='true'] .bio__plus::after { transform: scaleY(0); }
 
 .members { border-radius: 50% 50% 0 0 / 80px 80px 0 0; padding-block: calc(var(--s-9) + 20px) var(--s-9); }
-.members .eyebrow { color: var(--c-marigold); } .members__title { font-size: var(--fs-h2); margin-bottom: var(--s-8); }
+.members .eyebrow { color: var(--c-marigold); } .members__grid { margin-top: 0; }
 .members__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8) var(--s-8); }
 .person--member { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-5); align-items: start; }
 .person--member .person__img { border-radius: var(--arch); } .person--member .person__name { font-size: var(--fs-h3); }

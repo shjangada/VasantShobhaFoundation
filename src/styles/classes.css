@@ -31,7 +31,7 @@
 .week__title { font-size: var(--fs-h4); margin-bottom: var(--s-4); }
 .wday { display: grid; grid-template-columns: 3rem 1fr; gap: var(--s-3); padding-block: 0.7rem; border-top: 1px solid var(--border); align-items: start; }
 .wday__name { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-soft); padding-top: 0.55rem; }
-.wday.has .wday__name { color: var(--heading); } .wday__none { color: var(--border-strong); padding-top: 0.35rem; }
+.wday.has .wday__name { color: var(--heading); } .wday__none { color: var(--text-soft); font-size: 0.85rem; padding-top: 0.45rem; }
 .wday.idle { padding-block: 0.4rem; } .wday__slots { display: grid; gap: var(--s-2); }
 .slot { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 0 var(--s-3); text-align: left; padding: 0.6rem 0.8rem; min-height: 44px; border: 1.5px solid var(--c-sage); border-left-width: 5px; border-radius: var(--r-sm); background: var(--c-sage-soft); color: var(--c-forest-deep); transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast) var(--ease-out); }
 .slot:hover { transform: translateX(3px); border-color: var(--c-forest); }

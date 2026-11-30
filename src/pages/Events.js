@@ -41,13 +41,13 @@ function Featured({ event, upcoming, onRegister }) {
         <Photo src={event.photo} alt={`${event.title}, ${event.location}`} sizes="(min-width: 900px) 55vw, 92vw" className="featured__photo" eager />
       </div>
       <div className="featured__body">
-        <p className="eyebrow">{upcoming ? 'Next gathering' : 'Latest from the archive'}</p>
+        <p className="eyebrow">{upcoming ? 'Upcoming Events' : 'Past Events'}</p>
         <h2 id="featured-title" className="featured__title">{event.title}</h2>
         <p className="featured__meta"><strong>{event.time}</strong><br />{event.location}</p>
         <p className="featured__summary">{event.summary}</p>
         <div className="featured__actions">
-          {upcoming && <button type="button" className="btn" onClick={() => onRegister(event)}>Sign up <Arrow /></button>}
-          <Link className={upcoming ? 'btn btn--ghost' : 'btn'} to={`/events/${event.slug}`}>{upcoming ? 'Details' : 'View the photographs'} <Arrow /></Link>
+          {upcoming && <button type="button" className="btn" onClick={() => onRegister(event)}>Sign Up <Arrow /></button>}
+          <Link className={upcoming ? 'btn btn--ghost' : 'btn'} to={`/events/${event.slug}`}>{upcoming ? 'Details' : 'Photos'} <Arrow /></Link>
         </div>
       </div>
     </section>
@@ -111,13 +111,13 @@ function EventDialog({ event, onClose, onRegister }) {
             <h2 id="ev-title" className="ev__title">{event.title}</h2>
             <dl className="ev__meta">
               <div><dt>When</dt><dd>{event.time}</dd></div>
-              <div><dt>Where</dt><dd>{event.location}</dd></div>
+              <div><dt>Location</dt><dd>{event.location}</dd></div>
             </dl>
             <p>{event.summary}</p>
             <div className="ev__actions">
-              {event.upcoming && <button type="button" className="btn btn--sm" onClick={() => onRegister(event)}>Sign up <Arrow /></button>}
-              <button type="button" className="btn btn--sm btn--ghost" onClick={share}>{copied ? 'Link copied' : 'Share this event'}</button>
-              <button type="button" className="btn btn--sm btn--ghost" onClick={requestClose}>Back to events</button>
+              {event.upcoming && <button type="button" className="btn btn--sm" onClick={() => onRegister(event)}>Sign Up <Arrow /></button>}
+              <button type="button" className="btn btn--sm btn--ghost" onClick={share}>{copied ? 'Link copied' : 'Share'}</button>
+              <button type="button" className="btn btn--sm btn--ghost" onClick={requestClose}>Events</button>
             </div>
             <p className="visually-hidden" role="status">{copied ? 'Link copied to clipboard' : ''}</p>
           </div>
@@ -187,7 +187,7 @@ export default function Events() {
     },
   } : {
     title: 'Events', path: '/events',
-    description: 'A living archive of the Vasant Shobha Foundation’s gatherings — yoga, cultural programmes, environmental seva and community care in Mul, Chandrapur, Nagpur and Edison, NJ.',
+    description: 'Upcoming and past events of the Vasant Shobha Foundation, by activity and by date, with photographs.',
   });
 
   const closeDetail = () => navigate({ pathname: '/events', search: params.toString() ? `?${params}` : '' }, { replace: false });
@@ -196,9 +196,7 @@ export default function Events() {
   return (
     <main id="main" className="events">
       <header className="page-head wrap">
-        <p className="eyebrow">Events</p>
-        <h1 className="page-title">A living archive of <em>coming together.</em></h1>
-        <p className="lead">Yoga mornings, cultural evenings, temple clean-ups, planting days. Every gathering since 2024, with the photographs to prove we had a good time.</p>
+        <h1 className="page-title">Events</h1>
       </header>
 
       {status === 'loading' && <p className="wrap state" role="status">Loading events…</p>}
@@ -208,13 +206,12 @@ export default function Events() {
 
       {events && (
         <section className="wrap upcoming" id="upcoming" aria-labelledby="upcoming-title">
-          <div className="section-bar"><h2 id="upcoming-title">Upcoming</h2><span className="count-pill">{upcoming.length}</span></div>
+          <div className="section-bar"><h2 id="upcoming-title">Upcoming Events</h2><span className="count-pill">{upcoming.length}</span></div>
           {upcoming.length ? (
             <div className="upcoming__grid">{upcoming.map((e) => <EventCard key={e.slug} event={e} />)}</div>
           ) : (
             <div className="empty">
-              <p className="empty__title">Nothing is scheduled right now.</p>
-              <p>New gatherings are announced here first. If you’d like to hear about them, or help organise one, <Link className="link" to="/involved#contact">send us a note</Link>.</p>
+              <p className="empty__title">No upcoming events right now. Explore past programs below.</p>
             </div>
           )}
         </section>
@@ -223,37 +220,37 @@ export default function Events() {
       {events && (
         <section className="archive" aria-labelledby="archive-title">
           <div className="wrap">
-            <div className="section-bar"><h2 id="archive-title">The archive</h2><span className="count-pill" aria-live="polite">{filtered.length} of {past.length}</span></div>
+            <div className="section-bar"><h2 id="archive-title">Past Events</h2><span className="count-pill" aria-live="polite">{filtered.length} of {past.length}</span></div>
             <div className="controls">
               <div className="field controls__search">
                 <label htmlFor="ev-search">Search events</label>
-                <input id="ev-search" type="search" className="input" placeholder="Yoga, Mul, planting…" value={q} onChange={(e) => setParam('q', e.target.value, '')} />
+                <input id="ev-search" type="search" className="input" placeholder="Search events..." value={q} onChange={(e) => setParam('q', e.target.value, '')} />
               </div>
               <div className="field">
-                <span className="label" id="grp-label">Arrange by</span>
+                <span className="label" id="grp-label">Sort by</span>
                 <div className="seg" role="group" aria-labelledby="grp-label">
                   <button type="button" aria-pressed={group === 'activity'} onClick={() => setParam('by', 'activity', 'activity')}>Activity</button>
                   <button type="button" aria-pressed={group === 'date'} onClick={() => setParam('by', 'date', 'activity')}>Date</button>
                 </div>
               </div>
               <div className="field controls__chips">
-                <span className="label" id="cat-label">Kind of event</span>
+                <span className="label" id="cat-label">Activity</span>
                 <div className="chips" role="group" aria-labelledby="cat-label">
                   <button type="button" className="chip" aria-pressed={category === 'All'} onClick={() => setParam('category', 'All')}>All</button>
                   {categories.map((c) => <button key={c} type="button" className="chip" aria-pressed={category === c} onClick={() => setParam('category', c)}>{c}<span className="count">{past.filter((e) => e.category === c).length}</span></button>)}
                 </div>
               </div>
               <div className="field controls__chips">
-                <span className="label" id="yr-label">Year</span>
+                <span className="label" id="yr-label">Date</span>
                 <div className="chips" role="group" aria-labelledby="yr-label">
-                  <button type="button" className="chip" aria-pressed={year === 'All'} onClick={() => setParam('year', 'All')}>All years</button>
+                  <button type="button" className="chip" aria-pressed={year === 'All'} onClick={() => setParam('year', 'All')}>All</button>
                   {years.map((y) => <button key={y} type="button" className="chip" aria-pressed={year === y} onClick={() => setParam('year', y)}>{y}</button>)}
                 </div>
               </div>
             </div>
 
             {groups.length === 0 && (
-              <div className="empty"><p className="empty__title">No events match those filters.</p><button type="button" className="btn btn--sm btn--ghost" onClick={() => setParams({}, { replace: true })}>Clear filters</button></div>
+              <div className="empty"><p className="empty__title">No events match this filter.</p><button type="button" className="btn btn--sm btn--ghost" onClick={() => setParams({}, { replace: true })}>Clear filters</button></div>
             )}
             {groups.map((g) => (
               <section key={g.key} className="egroup" aria-label={g.label}>
@@ -272,7 +269,7 @@ export default function Events() {
       {registering && (
         <RegisterDialog
           kind="event" title={registering.title}
-          facts={[{ label: 'When', value: registering.time }, { label: 'Where', value: registering.location }, { label: 'Kind', value: registering.category }]}
+          facts={[{ label: 'When', value: registering.time }, { label: 'Location', value: registering.location }, { label: 'Activity', value: registering.category }]}
           formSrc={formUrl(FORMS.eventSignup, { eventName: registering.title })}
           onClose={() => setRegistering(null)}
         />

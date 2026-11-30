@@ -19,7 +19,7 @@ function Bio({ person }) {
       </div>
       {long && (
         <button type="button" className="bio__toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
-          {open ? 'Show less' : 'Read the full biography'} <span className="bio__plus" aria-hidden="true" />
+          {open ? 'Show less' : 'Read more'} <span className="bio__plus" aria-hidden="true" />
         </button>
       )}
     </div>
@@ -36,7 +36,7 @@ function Person({ person, index, feature }) {
       <div className="person__body">
         <p className="eyebrow">{person.position}</p>
         <h3 id={`n-${person.id}`} className="person__name">{person.name}</h3>
-        <p className="person__town">{person.town === 'USA' ? 'United States' : `${person.town}, Maharashtra`}</p>
+        <p className="person__town">{person.town}</p>
         {feature && person.quote && <blockquote className="person__quote">{person.quote}</blockquote>}
         <Bio person={person} />
       </div>
@@ -45,7 +45,7 @@ function Person({ person, index, feature }) {
 }
 
 export default function Team() {
-  usePageMeta({ title: 'Our people', path: '/team', description: 'Meet the teachers, volunteers and leaders of the Vasant Shobha Foundation — educators from Mul, Chandrapur and beyond who give their time to community learning.' });
+  usePageMeta({ title: 'Our Team', path: '/team', description: 'Our dedicated team of educators and volunteers at the Vasant Shobha Foundation, many of whom hail from similar backgrounds as those we serve.' });
   const { data, status } = useAsync(loadTeam, []);
   const head = useReveal();
   const leaders = data?.filter((p) => p.leadership) || [];
@@ -53,13 +53,11 @@ export default function Team() {
   return (
     <main id="main" className="team">
       <header className="page-head wrap" ref={head}>
-        <p className="eyebrow reveal">Our people</p>
-        <h1 className="page-title reveal" style={{ '--d': '70ms' }}>Teachers, neighbours, <em>volunteers.</em></h1>
-        <p className="lead reveal" style={{ '--d': '140ms' }}>Many of our educators come from the same communities they serve. They are mentors and role models — and the reason the foundation exists.</p>
+        <h1 className="page-title reveal">Our Team</h1>
       </header>
 
       {status === 'loading' && <p className="wrap state" role="status">Loading our team…</p>}
-      {status === 'error' && <p className="wrap state is-error" role="alert">We couldn’t load the team just now. Please refresh, or <Link to="/involved#contact" className="link">write to us</Link>.</p>}
+      {status === 'error' && <p className="wrap state is-error" role="alert">We couldn’t load the team just now. Please refresh, or <Link to="/involved#contact" className="link">contact us</Link>.</p>}
 
       <section className="wrap people" aria-labelledby="lead-title">
         <h2 id="lead-title" className="visually-hidden">Leadership</h2>
@@ -69,16 +67,15 @@ export default function Team() {
       {others.length > 0 && (
         <section className="members on-dark" aria-labelledby="members-title">
           <div className="wrap">
-            <p className="eyebrow">Alongside them</p>
-            <h2 id="members-title" className="members__title">Members &amp; technology</h2>
+            <h2 id="members-title" className="visually-hidden">Members</h2>
             <div className="members__grid">{others.map((p, i) => <Person key={p.id} person={p} index={i} />)}</div>
           </div>
         </section>
       )}
 
       <section className="wrap join">
-        <p className="join__line">Would you like to teach, volunteer, or simply say hello?</p>
-        <Link className="btn" to="/involved#contact">Write to us <Arrow /></Link>
+        <p className="join__line">Get Involved</p>
+        <Link className="btn" to="/involved#contact">Contact <Arrow /></Link>
       </section>
     </main>
   );

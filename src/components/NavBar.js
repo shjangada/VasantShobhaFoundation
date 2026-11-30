@@ -7,7 +7,7 @@ import '../styles/chrome.css';
 const LINKS = [
   { to: '/classes', label: 'Classes' },
   { to: '/events', label: 'Events' },
-  { to: '/team', label: 'People' },
+  { to: '/team', label: 'Team' },
   { to: '/involved', label: 'Get Involved', end: true },
   { to: '/involved#contact', label: 'Contact', hash: true },
 ];

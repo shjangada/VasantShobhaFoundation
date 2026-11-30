@@ -7,21 +7,10 @@ import { useAsync } from '../hooks/useAsync';
 import { usePageMeta } from '../hooks/page';
 import { loadEvents, CATEGORY_ORDER, byNewest } from '../data/events';
 import { loadClasses, scheduleLabel } from '../data/classes';
-import { loadTeam } from '../data/team';
 import { CHAPTERS } from '../data/site';
 import '../styles/home.css';
 
-const HERO_PHOTO = 'https://i.imgur.com/R56hfXl.jpeg';
-
-/** Editorial one-liners for each kind of programme. They summarise the event records below them. */
-const CATEGORY_NOTES = {
-  'Yoga & Wellness': 'Morning yoga series for adults, youth yoga with games, and yoga-and-meditation afternoons — held in Mul and in Edison, New Jersey.',
-  'Arts & Creative': 'Drawing, painting and games for children and families, finished with snacks and time to share what they made.',
-  'Culture & Tradition': 'Talks on Indian culture and values, and Baal-Sanskaar presentations where children perform songs, skits and shlokas.',
-  'Environment & Service': 'Temple clean-ups, a community planting drive, and awareness talks on cleanliness, waste and saving water.',
-  'Community Care': 'Warm clothes and time for the elderly at Snehalay in Nagpur, and a Women’s Day programme with a rangoli competition.',
-  'Education & Guidance': 'Environmental education paired with academic and career guidance — including a teacher-and-professional Q&A for students.',
-};
+const HERO_EMBLEM = 'https://i.imgur.com/4DKMr6Z.png';
 
 const Line = ({ children, i }) => <span className="line"><span style={{ '--i': i }}>{children}</span></span>;
 
@@ -31,23 +20,23 @@ function Hero() {
     <section className="hero" ref={ref} aria-labelledby="hero-title">
       <div className="wrap hero__grid">
         <div className="hero__copy">
-          <p className="eyebrow">Vasant Shobha Foundation · <span lang="mr" className="deva">वसंत शोभा फाउंडेशन</span></p>
+          <p className="eyebrow">Learn Grow Enrich</p>
           <h1 id="hero-title" className="hero-lines">
-            <Line i={0}>Learn,</Line><Line i={1}><em>grow,</em></Line><Line i={2}>enrich.</Line>
+            <Line i={0}>Vasant Shobha</Line><Line i={1}><em>Foundation</em></Line>
           </h1>
-          <p className="lead hero__lead">Quality education, yoga and cultural learning for people of every age — taught by teachers and volunteers from the communities of Mul, Chandrapur and Nagpur in Maharashtra.</p>
+          <p className="hero__deva deva" lang="mr">वसंत शोभा फाउंडेशन</p>
+          <p className="lead hero__lead">We provide quality education to people of all ages. Our classes meet in Mul, Chandrapur, and Nagpur, Maharashtra.</p>
           <div className="hero__actions">
-            <Link className="btn" to="/classes">Find a class <Arrow /></Link>
-            <Link className="btn btn--ghost" to="/events">See our events</Link>
+            <Link className="btn" to="/events">Explore Events <Arrow /></Link>
+            <Link className="btn btn--ghost" to="/involved">Get Involved</Link>
           </div>
         </div>
         <div className="hero__art">
           <ArchPath className="hero__dots" />
           <div className="hero__arch">
-            <Photo src={HERO_PHOTO} alt="Children seated together at a Baal-Sanskaar presentation, playing harmonium and tabla" sizes="(min-width: 960px) 40vw, 90vw" eager className="hero__photo" />
+            <Photo src={HERO_EMBLEM} alt="The Vasant Shobha Foundation emblem: a tree of learning rising from an open book and a lotus" sizes="(min-width: 960px) 40vw, 90vw" eager fit="contain" className="hero__photo" />
           </div>
           <Seal className="hero__seal" />
-          <p className="hero__caption">Baal-Sanskaar presentations — Chandrapur, Chikhli &amp; Mul</p>
         </div>
       </div>
       <a href="#story" className="hero__scroll" aria-label="Scroll to our story"><span /></a>
@@ -55,32 +44,24 @@ function Hero() {
   );
 }
 
-function Origins({ leader }) {
+function Welcome() {
   const ref = useReveal();
   const draw = useScrollProgress({ mode: 'cross' });
   return (
     <section className="section origins" id="story" aria-labelledby="origins-title">
       <div className="wrap origins__grid">
         <div className="origins__text" ref={ref}>
-          <p className="eyebrow reveal">Our story</p>
-          <h2 id="origins-title" className="origins__lead reveal" style={{ '--d': '80ms' }}>
-            A foundation built on the idea that <em>learning</em> should reach everyone — in classrooms, courtyards and temple halls.
+          <h2 id="origins-title" className="origins__lead reveal">
+            Welcome to the <em>Vasant Shobha</em> Foundation
           </h2>
-          <div className="prose reveal" style={{ '--d': '160ms' }}>
-            <p>Founder Megha Jangada’s work was shaped by her parents — a teacher, Mrs. Shobha Chaware, and a doctor, Mr. Vasantrao Chaware — who devoted their lives to community service in education and health.</p>
-            <p>Her own teaching began in 1995 with computer workshops in Mul. Today she teaches yoga for adults and Baal-Sanskar Varga classes for children, and the foundation carries that work forward with a team of educators across Maharashtra.</p>
-            <p className="origins__gloss"><span lang="sa" className="deva">वसंत</span> — spring &nbsp;·&nbsp; <span lang="sa" className="deva">शोभा</span> — radiance, beauty</p>
-            <Link className="link-arrow" to="/team">Meet the people behind it <Arrow /></Link>
+          <div className="prose reveal" style={{ '--d': '120ms' }}>
+            <p className="origins__quote">Our classes include yoga, meditation, and special needs education, and we hold events in Mul, Chandrapur, and Nagpur.</p>
+            <Link className="link-arrow" to="/team">Our Team <Arrow /></Link>
           </div>
         </div>
         <div className="origins__art" ref={draw}>
           <ArchPath className="origins__path" />
-          {leader && (
-            <figure className="origins__portrait">
-              <Photo src={leader.photo} alt={`Portrait of ${leader.name}, founder`} sizes="(min-width: 960px) 30vw, 70vw" className="origins__portrait-img" ratio="3 / 4" position="50% 20%" />
-              <figcaption><strong>{leader.name}</strong><span>Founder · {leader.position}</span></figcaption>
-            </figure>
-          )}
+          <Photo src="https://i.imgur.com/SK1C6Rz.jpeg" alt="Members of the foundation gathered together in front of the Vasant Shobha Foundation banner" sizes="(min-width: 960px) 34vw, 70vw" className="origins__main" ratio="4 / 5" />
           <Photo src="https://i.imgur.com/1oLYpEi.jpeg" alt="Volunteers and children after a temple cleanliness campaign in Mul" sizes="30vw" className="origins__inset" ratio="4 / 3" />
         </div>
       </div>
@@ -117,8 +98,8 @@ function Chapters() {
           {CHAPTERS.map((c, i) => (
             <article key={c.id} className="chapter" data-index={i} ref={(el) => { refs.current[i] = el; }}>
               <Photo src={c.photo} alt={c.alt} sizes="90vw" className="chapter__mobile-img" ratio="4 / 3" />
-              <p className="eyebrow">{`0${i + 1}`} · {c.label}</p>
-              <h3 className="chapter__title">{c.title}</h3>
+              <p className="eyebrow">{`0${i + 1}`}</p>
+              <h3 className="chapter__title">{c.label}</h3>
               <p className="chapter__text">{c.text}</p>
             </article>
           ))}
@@ -141,26 +122,25 @@ function WhatWeDo({ events, classes }) {
     <section className="section wwd" aria-labelledby="wwd-title">
       <div className="wrap">
         <div className="wwd__head" ref={header}>
-          <p className="eyebrow reveal">What we do</p>
-          <h2 id="wwd-title" className="reveal" style={{ '--d': '80ms' }}>Weekly classes, and gatherings that bring the whole community together.</h2>
+          <h2 id="wwd-title" className="reveal">What We Do</h2>
         </div>
 
         <div className="wwd__block">
-          <div className="wwd__label"><h3>Classes</h3><p>Regular sessions you can join, for children and adults.</p><Link className="link-arrow" to="/classes">All classes <Arrow /></Link></div>
+          <div className="wwd__label"><h3>Classes</h3><p>We offer a diverse range of enriching and engaging courses designed to enhance your skills, spark creativity, and foster a love for lifelong learning.</p><Link className="link-arrow" to="/classes">Classes <Arrow /></Link></div>
           <ul className="wwd__classes">
             {classes.map((c) => (
               <li key={c.id}>
                 <span className="wwd__cname">{c.name}</span>
                 <span className="wwd__cmeta">{c.ageGroup} · {c.location.replace(', MH', '')}</span>
                 <span className="wwd__cwhen">{scheduleLabel(c)}</span>
-                <span className={`pill ${c.open ? 'pill--open' : 'pill--full'}`}>{c.open ? 'Open' : 'Full'}</span>
+                <span className={`pill ${c.open ? 'pill--open' : 'pill--full'}`}>{c.open ? 'Class Open' : 'Class Full'}</span>
               </li>
             ))}
           </ul>
         </div>
 
         <div className="wwd__block wwd__block--events">
-          <div className="wwd__label"><h3>Gatherings &amp; service</h3><p>Six kinds of programme, documented in our archive of {events.filter((e) => !e.upcoming).length} events.</p><Link className="link-arrow" to="/events">Browse the archive <Arrow /></Link></div>
+          <div className="wwd__label"><h3>Events</h3><p>Past Events, by activity.</p><Link className="link-arrow" to="/events">Events <Arrow /></Link></div>
           <div className="wwd__stage">
             <div className="wwd__photo-col" aria-hidden="true">
               <div className="wwd__arch">
@@ -174,7 +154,7 @@ function WhatWeDo({ events, classes }) {
                     <span className="wwd__num">{String(i + 1).padStart(2, '0')}</span>
                     <span className="wwd__body">
                       <span className="wwd__title">{x.cat}</span>
-                      <span className="wwd__note">{CATEGORY_NOTES[x.cat]}</span>
+                      <span className="wwd__note">{x.list[0].summary}</span>
                       <span className="wwd__eg">{x.list.slice(0, 3).map((e) => e.title).join(' · ')}</span>
                     </span>
                     <span className="wwd__count"><b>{x.list.length}</b> {x.list.length === 1 ? 'event' : 'events'}</span>
@@ -204,7 +184,7 @@ function Moments({ events }) {
   return (
     <section className="moments section" aria-labelledby="moments-title">
       <div className="wrap moments__head" ref={head}>
-        <div><p className="eyebrow reveal">From the archive</p><h2 id="moments-title" className="reveal" style={{ '--d': '80ms' }}>Moments from the community</h2></div>
+        <div><h2 id="moments-title" className="reveal">Past Events</h2></div>
         <div className="moments__nav">
           <button type="button" className="round-btn" onClick={() => by(-1)} aria-label="Scroll photographs left"><Arrow /></button>
           <button type="button" className="round-btn" onClick={() => by(1)} aria-label="Scroll photographs right"><Arrow /></button>
@@ -217,7 +197,7 @@ function Moments({ events }) {
             <figcaption><strong>{f.title}</strong><span>{f.place}</span></figcaption>
           </figure>
         ))}
-        <Link to="/events" className="moment moment--end"><span>The full archive</span><Arrow /></Link>
+        <Link to="/events" className="moment moment--end"><span>Events</span><Arrow /></Link>
       </div>
     </section>
   );
@@ -226,19 +206,18 @@ function Moments({ events }) {
 function Doors() {
   const ref = useReveal();
   const doors = [
-    { to: '/classes', t: 'Join a class', d: 'Yoga, meditation, Baal-Sanskaar and more — see what is open near you.' },
-    { to: '/events', t: 'Come to an event', d: 'Gatherings, talks and seva days. Browse what has happened and what is next.' },
-    { to: '/involved', t: 'Find a location', d: 'Search the map for classes close to where you live.' },
-    { to: '/involved#contact', t: 'Write to us', d: 'Questions, ideas, or an offer to help — we would love to hear from you.' },
+    { to: '/events', t: 'Explore Events' },
+    { to: '/classes', t: 'Classes' },
+    { to: '/involved', t: 'Find Classes Near You' },
+    { to: '/involved#contact', t: 'Contact', d: 'Feel free to send us a message and we will get back to you as soon as possible.' },
   ];
   return (
     <section className="section doors" aria-labelledby="doors-title">
       <div className="wrap" ref={ref}>
-        <p className="eyebrow reveal">Get involved</p>
-        <h2 id="doors-title" className="doors__title reveal" style={{ '--d': '80ms' }}>Come learn, <em>grow</em> and enrich with us.</h2>
+        <h2 id="doors-title" className="doors__title reveal">Get Involved</h2>
         <ul className="doors__list">
           {doors.map((d, i) => (
-            <li key={d.to} className="reveal" style={{ '--d': `${160 + i * 90}ms` }}>
+            <li key={d.to} className="reveal" style={{ '--d': `${100 + i * 80}ms` }}>
               <Link to={d.to}><span className="doors__num">{String(i + 1).padStart(2, '0')}</span><span className="doors__t">{d.t}</span><span className="doors__d">{d.d}</span><Arrow /></Link>
             </li>
           ))}
@@ -252,16 +231,14 @@ export default function Home() {
   usePageMeta({
     title: null,
     path: '/',
-    description: 'The Vasant Shobha Foundation offers quality education, yoga and cultural learning for people of every age in Mul, Chandrapur and Nagpur, Maharashtra. Find a class, browse our events, and get involved.',
+    description: 'The Vasant Shobha Foundation provides quality education to people of all ages in Mul, Chandrapur, and Nagpur, Maharashtra. See our classes and events, or get in touch.',
   });
   const events = useAsync(loadEvents, []);
   const classes = useAsync(loadClasses, []);
-  const team = useAsync(loadTeam, []);
-  const leader = team.data?.find((p) => /president/i.test(p.position) && !/co-/i.test(p.position));
   return (
     <main id="main">
       <Hero />
-      <Origins leader={leader} />
+      <Welcome />
       <Chapters />
       {events.data && classes.data && <WhatWeDo events={events.data} classes={classes.data} />}
       {events.data && <Moments events={events.data} />}
