@@ -93,3 +93,11 @@
 .social:hover { background: var(--c-marigold); border-color: var(--c-marigold); color: var(--c-forest-deep); transform: translateY(-3px); }
 @media (hover: none) { .social:hover { transform: none; } }
 .footer__seal-tap { flex: none; width: clamp(140px, 22vw, 260px); } .footer__seal-tap .footer__seal { width: 100%; }
+
+/* Easter egg (laptops): hover the footer emblem and the "Learn Grow Enrich" ring starts turning; it pauses where it is when you leave. */
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+@media (hover: hover) and (pointer: fine) {
+  .footer__seal-tap { cursor: grab; }
+  .footer__seal-tap .seal__ring { animation: seal-spin 9s linear infinite; animation-play-state: paused; }
+  .footer__seal-tap:hover .seal__ring { animation-play-state: running; }
+}
