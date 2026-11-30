@@ -30,7 +30,6 @@ export default function Footer() {
           <h2 className="footer__h">{t('footer.getInvolved')}</h2>
           <ul>
             <li><Link className="link" to="/involved">Locations</Link></li>
-            <li><Link className="link" to="/involved#contact">Contact</Link></li>
             <li><a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           </ul>
         </div>
