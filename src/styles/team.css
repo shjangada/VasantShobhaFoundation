@@ -31,3 +31,19 @@
   .person, .person--feature.is-flipped { grid-template-columns: 1fr; gap: var(--s-5); } .person--feature .person__pic { max-width: 380px; } .person--feature.is-flipped .person__pic { order: 0; }
   .members__grid { grid-template-columns: 1fr; } .person--member { grid-template-columns: 110px 1fr; } .people { gap: var(--s-8); }
 }
+
+/* Phones: portrait grid, tap for the full biography in a bottom sheet */
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); padding-bottom: var(--s-8); }
+.pcard { width: 100%; display: grid; gap: 0.2rem; text-align: left; background: none; border: 0; padding: 0; color: inherit; transition: transform 320ms var(--ease-spring); }
+.pcard:active { transform: scale(0.97); }
+.pcard__pic { border-radius: 4px; margin-bottom: var(--s-2); box-shadow: var(--shadow-soft); }
+.pcard__name { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.15; color: var(--heading); font-variation-settings: 'opsz' 36; }
+.pcard__role { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); }
+.pcard__town { font-size: 0.82rem; color: var(--text-soft); }
+.psheet { padding: var(--s-7) var(--gutter) var(--s-6); }
+.psheet__head { display: grid; grid-template-columns: 92px 1fr; gap: var(--s-4); align-items: center; margin-bottom: var(--s-5); padding-right: 2.5rem; }
+.psheet__pic { border-radius: 4px; }
+.psheet__name { font-size: var(--fs-h3); line-height: 1.1; }
+.psheet .person__quote { font-size: 1.15rem; margin-bottom: var(--s-4); }
+.psheet .bio__text p { max-width: none; }
+.pcard__badge { justify-self: start; margin-top: 0.2rem; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); background: var(--c-sage-soft); color: var(--c-forest); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; }

@@ -6,6 +6,7 @@ import { useReveal, useScrollProgress } from '../hooks/motion';
 import { useAsync } from '../hooks/useAsync';
 import { usePageMeta } from '../hooks/page';
 import { useI18n } from '../i18n';
+import { burstPetals } from '../lib/delight';
 import { loadEvents, CATEGORY_ORDER, byNewest, byOldest } from '../data/events';
 import { loadClasses, scheduleLabel } from '../data/classes';
 import { CHAPTERS } from '../data/site';
@@ -27,7 +28,7 @@ function Hero() {
             <Line i={0}>Vasant Shobha</Line><Line i={1}><em>Foundation</em></Line>
           </h1>
           <p className="hero__deva deva" lang="mr">वसंत शोभा फाउंडेशन</p>
-          <p className="lead hero__lead">We provide quality education to people of all ages. Our classes meet in Mul, Chandrapur, and Nagpur, Maharashtra.</p>
+          <p className="lead hero__lead">We provide quality education to people of all ages. Our classes meet in Mul, Chandrapur, and Nagpur, Maharashtra, and in Edison, New Jersey.</p>
           <div className="hero__actions">
             <Link className="btn" to="/events">{t('hero.events')} <Arrow /></Link>
             <Link className="btn btn--ghost" to="/involved">{t('hero.involved')}</Link>
@@ -38,7 +39,7 @@ function Hero() {
           <div className="hero__arch">
             <Photo src={HERO_EMBLEM} alt="The Vasant Shobha Foundation emblem: a tree of learning rising from an open book and a lotus" sizes="(min-width: 960px) 40vw, 90vw" eager fit="contain" className="hero__photo" />
           </div>
-          <Seal className="hero__seal" />
+          <div className="hero__seal-tap" onPointerDown={(e) => burstPetals(e.clientX, e.clientY)}><Seal className="hero__seal" /></div>
         </div>
       </div>
       <a href="#story" className="hero__scroll" aria-label="Scroll to our story"><span /></a>
@@ -94,7 +95,7 @@ function Welcome() {
           </h2>
           <div className="prose reveal" style={{ '--d': '140ms' }}>
             <p>Mrs. Shobha Chaware began her teaching career in her hometown of Jamni. There were no roads, and even getting to a school meant walking several kilometres through water. She went on to teach for 37 years in Mul, specializing in science and organizing fairs for the entire school. Outside the classroom, she taught reading and writing to people in her community who could not attend school. She has also taught Marathi to children in America during visits.</p>
-            <p>Her family gave the foundation its start. Mrs. Chaware and Mr. Vasantrao Chaware, a doctor, devoted their lives to community service in education and health. Their daughter, Megha Jangada, began teaching computer workshops in Mul in 1995, and years later started the Vasant Shobha Foundation, motivated by her family’s example. Her brother, Dr. Rajesh Vasantrao Chaware, carries that example forward.</p>
+            <p>Her family gave the foundation its start. Mrs. Chaware and Mr. Vasantrao Chaware, a doctor, devoted their lives to community service in education and health. Their daughter, Megha Jangada, began teaching in 1995, opening a computer institute in Mul after finishing her master’s degree and teaching people across her community, from students to bank managers. Since 2016 she has also taught yoga in Edison, New Jersey. Motivated by her family’s example, she started the Vasant Shobha Foundation, and her brother, Dr. Rajesh Vasantrao Chaware, carries that example forward.</p>
             <p>Today the work belongs to a whole team. Smita Shinde teaches traditional values and shlokas in the Baal Sanskar Varga, which Rashmi Adkine leads in Mul. Mangala Satish Sunkarwar, a retired headmistress, teaches young girls to read and write and teaches drawing and painting. Teachers and volunteers in Mul, Chandrapur, and Nagpur carry the classes and events.</p>
             <Link className="link-arrow" to="/team">Meet the whole team <Arrow /></Link>
           </div>
@@ -114,14 +115,39 @@ function Welcome() {
 function Chapters() {
   const [active, setActive] = useState(0);
   const refs = useRef([]);
+  const listRef = useRef(null);
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return undefined;
     const io = new IntersectionObserver((entries) => {
+      if (window.matchMedia('(max-width: 860px)').matches) return; // phones use the swipe row (below)
       entries.forEach((e) => { if (e.isIntersecting) setActive(Number(e.target.dataset.index)); });
     }, { rootMargin: '-45% 0px -45% 0px' });
     refs.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
   }, []);
+  // Phones: the three pillars are a horizontal snap row; track which card is centred.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return undefined;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf || !window.matchMedia('(max-width: 860px)').matches) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const card = list.querySelector('.chapter');
+        if (!card) return;
+        const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0);
+        setActive(Math.min(CHAPTERS.length - 1, Math.max(0, Math.round(list.scrollLeft / step))));
+      });
+    };
+    list.addEventListener('scroll', onScroll, { passive: true });
+    return () => { list.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  const goTo = (i) => {
+    const list = listRef.current;
+    const card = list?.querySelectorAll('.chapter')[i];
+    if (card) list.scrollTo({ left: card.offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).paddingLeft || 0), behavior: 'smooth' });
+  };
   return (
     <section className="chapters on-dark" aria-labelledby="chapters-title">
       <div className="wrap chapters__grid">
@@ -135,11 +161,13 @@ function Chapters() {
             {CHAPTERS.map((c, i) => <li key={c.id} className={i === active ? 'is-active' : ''}>{c.label}</li>)}
           </ol>
         </div>
-        <div className="chapters__list">
+        <div className="chapters__tabs" role="group" aria-label="Mission, vision and action">
+          {CHAPTERS.map((c, i) => <button key={c.id} type="button" className={i === active ? 'is-active' : ''} aria-pressed={i === active} onClick={() => goTo(i)}>{c.label}</button>)}
+          <span className="chapters__count" aria-hidden="true">{String(active + 1).padStart(2, '0')} / {String(CHAPTERS.length).padStart(2, '0')}</span>
+        </div>
+        <div className="chapters__list" ref={listRef}>
           <h2 id="chapters-title" className="visually-hidden">Mission, vision and action</h2>
-          <ol className="chapters__tabs" aria-hidden="true">
-            {CHAPTERS.map((c, i) => <li key={c.id} className={i === active ? 'is-active' : ''}>{c.label}</li>)}
-          </ol>
+
           {CHAPTERS.map((c, i) => (
             <article key={c.id} className="chapter" data-index={i} ref={(el) => { refs.current[i] = el; }}>
               <Photo src={c.photo} alt={c.alt} sizes="90vw" className="chapter__mobile-img" ratio="4 / 3" parallax />

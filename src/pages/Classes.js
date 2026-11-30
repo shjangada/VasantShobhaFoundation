@@ -3,9 +3,9 @@ import { Link, useSearchParams } from 'react-router-dom';
 import Photo from '../components/Photo';
 import RegisterDialog from '../components/RegisterDialog';
 import { Arrow } from '../components/Motifs';
-import { useReveal } from '../hooks/motion';
+import { useReveal, useMediaQuery } from '../hooks/motion';
 import { useAsync } from '../hooks/useAsync';
-import { usePageMeta } from '../hooks/page';
+import { usePageMeta, SITE } from '../hooks/page';
 import { loadClasses, scheduleLabel, DAYS, formatMinutes } from '../data/classes';
 import { CLASS_PHOTOS, FORMS, formUrl } from '../data/site';
 import '../styles/classes.css';
@@ -24,6 +24,9 @@ function Status({ open }) {
 
 function ClassItem({ c, selected, expanded, onSelect, onRegister }) {
   const bodyId = `cls-${c.id}`;
+  const touch = useMediaQuery('(pointer: coarse)');
+  const canShare = touch && typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const share = () => navigator.share({ title: c.name, text: `${c.name}: ${scheduleLabel(c)}, ${c.location} (${c.ageGroup})`, url: `${SITE.url}/classes?q=${encodeURIComponent(c.name)}&place=${encodeURIComponent(c.location.replace(/, MH$/, ''))}` }).catch(() => {});
   return (
     <li id={`item-${c.id}`} className={`cls ${selected ? 'is-selected' : ''}`}>
       <h3 className="cls__h">
@@ -46,7 +49,7 @@ function ClassItem({ c, selected, expanded, onSelect, onRegister }) {
             <div><dt>Availability</dt><dd>{c.open ? 'Class Open' : 'Class Full'}</dd></div>
           </dl>
           {c.open
-            ? <button type="button" className="btn btn--sm" onClick={() => onRegister(c)}>Sign Up <Arrow /></button>
+            ? <span className="cls__actions"><button type="button" className="btn btn--sm" onClick={() => onRegister(c)}>Sign Up <Arrow /></button>{canShare && <button type="button" className="btn btn--sm btn--ghost" onClick={share}>Share</button>}</span>
             : <p className="hint"><strong>Class Full</strong></p>}
         </div>
       </div>

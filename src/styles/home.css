@@ -16,6 +16,7 @@
 .hero__arch { position: relative; z-index: 1; aspect-ratio: 3 / 4.15; border-radius: var(--arch); overflow: hidden; box-shadow: var(--shadow-lift); background: var(--c-sage); }
 .hero__photo { position: absolute; inset: 9% 6% 6%; background: none; }
 .hero__photo img { transform: scale(calc(1.02 + var(--p) * 0.22)) translateY(calc(var(--p) * 28px)); transition: none; will-change: transform; }
+.hero__seal-tap { position: absolute; z-index: 2; left: -17%; bottom: 9%; width: clamp(110px, 15vw, 168px); } .hero__seal-tap .hero__seal { position: static; width: 100%; }
 .hero__seal { position: absolute; z-index: 2; left: -17%; bottom: 9%; width: clamp(110px, 15vw, 168px); filter: drop-shadow(0 12px 22px rgba(21, 40, 31, .25)); }
 .hero__caption { position: absolute; z-index: 2; right: 0; bottom: -2.2rem; margin: 0; font-size: 0.8rem; color: var(--text-soft); max-width: 28ch; text-align: right; }
 .hero__scroll { position: absolute; left: 50%; bottom: 1.1rem; width: 28px; height: 46px; border: 1.5px solid var(--c-forest); border-radius: 14px; transform: translateX(-50%); opacity: calc(1 - var(--p) * 4); }
@@ -182,11 +183,27 @@
 @media (max-width: 1000px) { .now__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .now__grid { grid-template-columns: 1fr; } }
 
-/* Mobile: sticky Mission / Vision / Action progress strip */
+
+/* Phones: the exhibition becomes a swipeable row where the next photograph peeks in */
+@media (max-width: 860px) {
+  .exhibit__grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82vw; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; margin-top: var(--s-7); }
+  .exhibit__grid::-webkit-scrollbar { display: none; }
+  .exhibit__grid .plate { grid-column: auto; margin-top: 0; align-self: start; scroll-snap-align: start; }
+  .exhibit__grid .plate .plate__photo { aspect-ratio: 4 / 5; }
+}
+
+/* Phones: Mission / Vision / Action become a swipeable row of cards with a counter */
 .chapters__tabs { display: none; }
 @media (max-width: 860px) {
-  .chapters__tabs { display: flex; gap: var(--s-5); position: sticky; top: -1px; z-index: 5; margin-inline: calc(var(--gutter) * -1); padding: 0.9rem var(--gutter); background: color-mix(in srgb, var(--bg-dark) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-on-dark); font-size: var(--fs-eyebrow); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: var(--text-on-dark-soft); }
-  .chapters__tabs li { padding-bottom: 4px; border-bottom: 2px solid transparent; transition: color var(--t-base), border-color var(--t-base); }
-  .chapters__tabs li.is-active { color: var(--c-marigold); border-color: var(--c-marigold); }
-  .chapter__mobile-img { aspect-ratio: 4 / 3; }
+  .chapters__tabs { display: flex; align-items: baseline; gap: var(--s-4); margin-bottom: var(--s-4); }
+  .chapters__tabs button { background: none; border: 0; padding: 0.55rem 0 0.4rem; min-height: 44px; font: inherit; font-size: var(--fs-eyebrow); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: var(--text-on-dark-soft); border-bottom: 2px solid transparent; transition: color var(--t-base), border-color var(--t-base); }
+  .chapters__tabs button.is-active { color: var(--c-marigold); border-color: var(--c-marigold); }
+  .chapters__count { margin-left: auto; font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--text-on-dark-soft); font-variant-numeric: tabular-nums; }
+  .chapters__list { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; align-items: stretch; }
+  .chapters__list::-webkit-scrollbar { display: none; }
+  .chapters__list .chapter { min-height: 0; scroll-snap-align: start; padding: var(--s-4) var(--s-4) var(--s-5); background: var(--c-forest-soft); border: 0; border-radius: var(--r-md); justify-content: flex-start; }
+  .chapters__list .chapter:first-of-type { border-top: 0; }
+  .chapter__title { font-size: var(--fs-h2); margin-bottom: var(--s-3); }
+  .chapter__text { font-size: 1.02rem; line-height: 1.55; }
+  .chapter__mobile-img { margin-bottom: var(--s-4); }
 }

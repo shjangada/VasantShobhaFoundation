@@ -225,3 +225,25 @@ a[target='_blank'] { overflow-wrap: anywhere; }
 /* Photographs drift inside their frames as they cross the screen (works on touch, where hover effects do not) */
 .photo--parallax img { transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * -12%), 0) scale(1.14); will-change: transform; transition: none; }
 @media (prefers-reduced-motion: reduce) { .photo--parallax img { transform: none; will-change: auto; } }
+
+/* ===== Phones and touch only (desktop is unchanged) ===== */
+@media (max-width: 700px) {
+  /* Filter chips: one flick-able row that snaps, with a fade on the right to show there is more */
+  .controls .chips, .filters .chips { scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent 100%); mask-image: linear-gradient(90deg, #000 90%, transparent 100%); }
+  .controls .chips .chip, .filters .chips .chip { scroll-snap-align: start; flex-shrink: 0; }
+}
+@media (max-width: 640px) {
+  /* Dialogs behave as bottom sheets: slide up from the thumb zone, grab handle, safe-area padding */
+  .dialog { animation: sheet-in 460ms var(--ease-out); padding-bottom: env(safe-area-inset-bottom); }
+  .dialog-backdrop.is-closing .dialog { animation: sheet-out 240ms var(--ease-in-out) forwards; }
+  .dialog::before { content: ''; position: absolute; z-index: 4; top: 8px; left: 50%; width: 42px; height: 4px; margin-left: -21px; border-radius: 4px; background: var(--border-strong); opacity: 0.8; pointer-events: none; }
+  @keyframes sheet-in { from { transform: translateY(100%); } }
+  @keyframes sheet-out { to { transform: translateY(100%); } }
+}
+@media (hover: none) {
+  /* Buttons respond to the press itself, since hover never happens on touch */
+  .btn:active::before { transform: translateY(0); }
+  .btn:active { color: #fff; border-color: var(--c-rose-deep); transform: scale(0.97); }
+  .on-dark .btn:active { color: var(--c-forest-deep); border-color: var(--c-marigold); }
+  .chip:active { background: rgba(31, 58, 46, 0.12); }
+}

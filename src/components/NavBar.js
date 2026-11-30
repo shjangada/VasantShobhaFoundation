@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import NavMark from '../assets/nav-mark.png';
 import { useDialog } from '../hooks/useDialog';
@@ -20,7 +21,7 @@ function MobileMenu({ onClose, pathname, hash }) {
     <div ref={dialogRef} className={`menu ${closing ? 'is-closing' : ''}`} role="dialog" aria-modal="true" aria-label="Site menu" tabIndex={-1}>
       <div className="menu__bar">
         <span className="menu__kicker">Menu</span>
-        <button type="button" className="nav-toggle is-open" onClick={requestClose} aria-label="Close menu"><span /><span /></button>
+        <button type="button" className="nav-toggle is-open" onClick={requestClose} aria-label="Close menu"><span /><span /><span /></button>
       </div>
       <ul className="menu__list">
         {[{ to: '/', key: 'nav.home' }, ...LINKS].map((l, i) => (
@@ -88,9 +89,10 @@ export default function NavBar() {
             })}
           </ul>
         </nav>
-        <button type="button" className="nav-toggle" aria-haspopup="dialog" aria-expanded={menu} onClick={() => setMenu(true)} aria-label="Open menu"><span /><span /></button>
+        <button type="button" className="nav-toggle" aria-haspopup="dialog" aria-expanded={menu} onClick={() => setMenu(true)} aria-label="Open menu"><span /><span /><span /></button>
       </div>
-      {menu && <MobileMenu onClose={() => setMenu(false)} pathname={pathname} hash={hash} />}
+      {/* Rendered into <body>: the bar's blur/transform would otherwise trap a fixed full-screen menu inside the bar. */}
+      {menu && createPortal(<MobileMenu onClose={() => setMenu(false)} pathname={pathname} hash={hash} />, document.body)}
     </header>
   );
 }

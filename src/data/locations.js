@@ -7,6 +7,7 @@
 export const KNOWN_LOCATIONS = {
   'chandrapur, mh': { lonLat: [79.2987, 19.9508], label: 'Chandrapur, Maharashtra' },
   'nagpur, mh': { lonLat: [79.0821, 21.1498], label: 'Nagpur, Maharashtra' },
+  'edison, nj': { lonLat: [-74.4121, 40.5187], label: 'Edison, New Jersey' },
   'mul, mh': { lonLat: [79.6767, 20.0651], label: 'Mul, Chandrapur district, Maharashtra' },
 };
 

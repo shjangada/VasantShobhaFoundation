@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Seal } from './Motifs';
 import { SITE } from '../hooks/page';
 import { useI18n } from '../i18n';
+import { burstPetals } from '../lib/delight';
 import '../styles/chrome.css';
 
 export default function Footer() {
@@ -15,7 +16,7 @@ export default function Footer() {
           <p className="footer__big">Vasant Shobha Foundation</p>
           <p className="deva footer__deva" lang="mr">वसंत शोभा फाउंडेशन</p>
         </div>
-        <Seal className="footer__seal" />
+        <div className="footer__seal-tap" onPointerDown={(e) => burstPetals(e.clientX, e.clientY)}><Seal className="footer__seal" /></div>
       </div>
       <div className="wrap footer__cols">
         <nav aria-label="Footer">

@@ -3,7 +3,7 @@ import path from 'path';
 import Papa from 'papaparse';
 import { parseSchedule, formatMinutes, normalizeClass, DAYS } from '../data/classes';
 import { normalizeEvent } from '../data/events';
-import { PULL_QUOTES } from '../data/team';
+import { PULL_QUOTES, BADGES } from '../data/team';
 import { slugify } from '../data/csv';
 import { resolvePhoto } from '../data/photos';
 
@@ -34,6 +34,11 @@ describe('class schedule parsing', () => {
     });
     expect(new Set(rows.map((c) => c.id)).size).toBe(rows.length);
   });
+  test('Edison class is scheduled for Sunday 9am', () => {
+    const edison = csv('Classes.csv').map(normalizeClass).find((c) => /Edison/.test(c.location));
+    expect(edison.day).toBe(6);
+    expect(edison.minutes).toBe(9 * 60);
+  });
 });
 
 describe('events data', () => {
@@ -52,6 +57,13 @@ describe('team pull quotes are verbatim', () => {
   test.each(Object.entries(PULL_QUOTES))('%s', (name, quote) => {
     const bio = people.find((p) => p.Name === name).Description;
     expect(bio).toContain(quote);
+  });
+});
+
+describe('team badges are stated in the biographies', () => {
+  const people = csv('OurTeam.csv');
+  test.each(Object.entries(BADGES))('%s', (name, badge) => {
+    expect(people.find((p) => p.Name === name).Description).toContain(badge.source);
   });
 });
 
