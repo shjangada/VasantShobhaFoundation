@@ -75,7 +75,7 @@ export function Vine() {
           </defs>
           <path d={d} className="vine__stem" mask={`url(#vm-${id})`} />
           {LEAVES.map((l) => (
-            <g key={l.y} transform={`translate(20 ${l.y}) scale(${l.side * 1.15} 1.15)`}>
+            <g key={l.y} className="vine__leafpos" data-side={l.side} transform={`translate(20 ${l.y}) scale(${l.side * 1.15} 1.15)`}>
               <g className="vine__leaf" style={{ '--t': l.t }}>
                 <path d="M0 0 C 10 -14, 24 -14, 30 -4 C 22 8, 8 10, 0 0Z" />
                 <path d="M2 0 L24 -4" className="vine__vein" />
