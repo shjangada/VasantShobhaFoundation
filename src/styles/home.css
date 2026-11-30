@@ -26,7 +26,7 @@
   .hero__grid { grid-template-columns: 1fr; gap: var(--s-7); }
   .hero__art { justify-self: center; width: min(86%, 380px); margin-bottom: var(--s-6); }
   .hero__seal { left: -12%; bottom: 4%; width: 104px; }
-  .hero__copy { transform: none; opacity: 1; }
+  .hero__copy { opacity: calc(1 - var(--p) * 0.7); }
   .hero__scroll { display: none; }
 }
 
@@ -181,3 +181,12 @@
 .now__thumb { border-radius: 3px; width: 64px; }
 @media (max-width: 1000px) { .now__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .now__grid { grid-template-columns: 1fr; } }
+
+/* Mobile: sticky Mission / Vision / Action progress strip */
+.chapters__tabs { display: none; }
+@media (max-width: 860px) {
+  .chapters__tabs { display: flex; gap: var(--s-5); position: sticky; top: -1px; z-index: 5; margin-inline: calc(var(--gutter) * -1); padding: 0.9rem var(--gutter); background: color-mix(in srgb, var(--bg-dark) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-on-dark); font-size: var(--fs-eyebrow); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: var(--text-on-dark-soft); }
+  .chapters__tabs li { padding-bottom: 4px; border-bottom: 2px solid transparent; transition: color var(--t-base), border-color var(--t-base); }
+  .chapters__tabs li.is-active { color: var(--c-marigold); border-color: var(--c-marigold); }
+  .chapter__mobile-img { aspect-ratio: 4 / 3; }
+}

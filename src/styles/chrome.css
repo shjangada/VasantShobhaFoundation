@@ -72,7 +72,7 @@
 .vine__lotus .petal--l { transform: rotate(clamp(0deg, calc(28deg - (var(--p, 1) - 0.86) * 252deg), 28deg)); }
 .vine__lotus .petal--r { transform: rotate(clamp(-28deg, calc(-28deg + (var(--p, 1) - 0.86) * 252deg), 0deg)); }
 .vine__lotus .petal--c { fill: var(--c-marigold); transform: scaleY(clamp(0.4, calc(0.4 + (var(--p, 1) - 0.84) * 7), 1)); }
-@media (max-width: 700px) { .vine { opacity: 0.55; } }
+@media (max-width: 700px) { .vine { width: 24px; opacity: 0.9; } .vine__stem { stroke-width: 2.8; } }
 @media print { .vine { display: none; } }
 
 .footer__cols .footer__social { display: flex; gap: var(--s-3); margin-top: var(--s-4); }

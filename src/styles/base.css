@@ -221,3 +221,7 @@ main { animation: page-in 640ms var(--ease-out) both; }
 .notfound__links { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 input[type='search']::-webkit-search-cancel-button { cursor: pointer; }
 a[target='_blank'] { overflow-wrap: anywhere; }
+
+/* Photographs drift inside their frames as they cross the screen (works on touch, where hover effects do not) */
+.photo--parallax img { transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * -12%), 0) scale(1.14); will-change: transform; transition: none; }
+@media (prefers-reduced-motion: reduce) { .photo--parallax img { transform: none; will-change: auto; } }

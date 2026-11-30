@@ -101,7 +101,7 @@ function Welcome() {
         </div>
         <div className="origins__art" ref={draw}>
           <figure className="origins__plate">
-            <Photo src="https://i.imgur.com/4oUarys.png" alt="Portrait of Mrs. Shobha Chaware" sizes="(min-width: 960px) 32vw, 70vw" className="origins__main" ratio="5 / 6" position="50% 25%" />
+            <Photo src="https://i.imgur.com/4oUarys.png" alt="Portrait of Mrs. Shobha Chaware" sizes="(min-width: 960px) 32vw, 70vw" className="origins__main" ratio="5 / 6" position="50% 25%" parallax />
             <figcaption><strong>Mrs. Shobha Chaware</strong><span>Taught in Mul for 37 years</span></figcaption>
           </figure>
           <Photo src="https://i.imgur.com/1oLYpEi.jpeg" alt="Volunteers and children after a temple cleanliness campaign in Mul" sizes="30vw" className="origins__inset" ratio="4 / 3" />
@@ -137,9 +137,12 @@ function Chapters() {
         </div>
         <div className="chapters__list">
           <h2 id="chapters-title" className="visually-hidden">Mission, vision and action</h2>
+          <ol className="chapters__tabs" aria-hidden="true">
+            {CHAPTERS.map((c, i) => <li key={c.id} className={i === active ? 'is-active' : ''}>{c.label}</li>)}
+          </ol>
           {CHAPTERS.map((c, i) => (
             <article key={c.id} className="chapter" data-index={i} ref={(el) => { refs.current[i] = el; }}>
-              <Photo src={c.photo} alt={c.alt} sizes="90vw" className="chapter__mobile-img" ratio="4 / 3" />
+              <Photo src={c.photo} alt={c.alt} sizes="90vw" className="chapter__mobile-img" ratio="4 / 3" parallax />
               <p className="eyebrow">{`0${i + 1}`}</p>
               <h3 className="chapter__title">{c.label}</h3>
               <p className="chapter__text">{c.text}</p>
@@ -310,7 +313,7 @@ function PlaceRow({ r }) {
         {r.venues.length > 0 && <p className="place__venues reveal" style={{ '--d': '140ms' }}>{r.venues.join(', ')}</p>}
         <Link className="link-arrow reveal" style={{ '--d': '200ms' }} to={`/events?q=${encodeURIComponent(r.short || r.name)}`}>Events in {r.short || r.name} <Arrow /></Link>
       </div>
-      {r.photo && <Photo src={r.photo} alt={r.alt} sizes="(min-width: 960px) 46vw, 92vw" className="place__photo clip-reveal" ratio="3 / 2" imgStyle={r.zoomImg ? { transform: 'scale(1.32)' } : undefined} zoom />}
+      {r.photo && <Photo src={r.photo} alt={r.alt} sizes="(min-width: 960px) 46vw, 92vw" className="place__photo clip-reveal" ratio="3 / 2" imgStyle={r.zoomImg ? { objectPosition: '50% 50%', scale: '1.3' } : undefined} parallax />}
     </div>
   );
 }
@@ -334,7 +337,7 @@ function Exhibition({ events }) {
   const Plate = ({ f }) => (
     <figure className={`plate plate--${f.cls}`}>
       <Link to={`/events/${f.e.slug}`} className="plate__link">
-        <Photo src={f.src} alt={f.alt} sizes={f.cls === 'full' ? '100vw' : '(min-width: 960px) 55vw, 92vw'} className="plate__photo" zoom />
+        <Photo src={f.src} alt={f.alt} sizes={f.cls === 'full' ? '100vw' : '(min-width: 960px) 55vw, 92vw'} className="plate__photo" parallax />
       </Link>
       <figcaption><span className="plate__n">{String(f.n).padStart(2, '0')}</span><strong>{f.e.title}</strong><span>{f.e.location} · {f.e.time}</span></figcaption>
     </figure>
