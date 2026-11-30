@@ -4,8 +4,9 @@
   "private": true,
   "dependencies": {
     "@babel/core": "^7.16.0",
-    "@fortawesome/fontawesome-free": "^6.5.2",
-    "@phosphor-icons/react": "^2.1.7",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource/noto-serif-devanagari": "^5.3.0",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.3",
     "@svgr/webpack": "^8.1.0",
     "@testing-library/jest-dom": "^5.17.0",
@@ -21,14 +22,12 @@
     "case-sensitive-paths-webpack-plugin": "^2.4.0",
     "css-loader": "^6.5.1",
     "css-minimizer-webpack-plugin": "^3.2.0",
-    "csv-parser": "^3.0.0",
     "dotenv": "^10.0.0",
     "dotenv-expand": "^5.1.0",
     "eslint": "^8.3.0",
     "eslint-config-react-app": "^7.0.1",
     "eslint-webpack-plugin": "^3.1.1",
     "file-loader": "^6.2.0",
-    "file-saver": "^2.0.5",
     "fs-extra": "^10.0.0",
     "html-webpack-plugin": "^5.5.0",
     "identity-obj-proxy": "^3.0.0",
@@ -38,7 +37,6 @@
     "mini-css-extract-plugin": "^2.4.5",
     "ol": "^9.2.3",
     "papaparse": "^5.4.1",
-    "phosphor-react": "^1.4.1",
     "postcss": "^8.4.4",
     "postcss-flexbugs-fixes": "^5.0.2",
     "postcss-loader": "^6.2.1",
@@ -48,7 +46,6 @@
     "react": "^18.3.1",
     "react-app-polyfill": "^3.0.0",
     "react-dom": "^18.3.1",
-    "react-icons": "^5.2.1",
     "react-refresh": "^0.11.0",
     "react-router-dom": "^6.23.1",
     "resolve": "^1.20.0",
@@ -68,7 +65,10 @@
   "scripts": {
     "start": "node scripts/start.js",
     "build": "node scripts/build.js",
-    "test": "node scripts/test.js"
+    "test": "node scripts/test.js",
+    "photos": "node scripts/optimize-photos.mjs",
+    "prebuild": "node scripts/generate-sitemap.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs"
   },
   "eslintConfig": {
     "extends": [
@@ -145,6 +145,7 @@
     ]
   },
   "devDependencies": {
-    "react-dev-utils": "^12.0.1"
+    "react-dev-utils": "^12.0.1",
+    "sharp": "^0.35.6"
   }
 }

@@ -1,0 +1,35 @@
+.section-bar { display: flex; align-items: baseline; gap: var(--s-4); margin-bottom: var(--s-6); padding-bottom: var(--s-4); border-bottom: 1px solid var(--border-strong); }
+.section-bar h2 { font-size: var(--fs-h2); }
+.count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; padding: 0.1rem 0.65rem; border-radius: var(--r-pill); background: var(--c-sage-soft); color: var(--c-forest); font-family: var(--font-body); font-size: 0.8rem; font-weight: 800; font-variant-numeric: tabular-nums; vertical-align: middle; margin-left: var(--s-3); } .section-bar .count-pill { margin-left: 0; }
+
+.featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: center; padding-bottom: var(--s-9); }
+.featured__art { position: relative; } 
+.featured__photo { position: relative; z-index: 1; aspect-ratio: 4 / 3.2; border-radius: 200px 200px 8px 8px; box-shadow: var(--shadow-lift); }
+.featured__title { font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.03em; margin-bottom: var(--s-5); }
+.featured__meta { color: var(--text-soft); margin-bottom: var(--s-4); } .featured__meta strong { color: var(--heading); }
+.featured__summary { max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--text-soft); margin-bottom: var(--s-6); }
+.featured__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+@media (max-width: 900px) { .featured { grid-template-columns: 1fr; gap: var(--s-6); } .featured__photo { border-radius: 120px 120px 8px 8px; } }
+
+.upcoming { padding-bottom: var(--s-9); } .upcoming__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-6); }
+.empty { padding: var(--s-6); border: 1.5px dashed var(--border-strong); border-radius: var(--r-md); color: var(--text-soft); max-width: 62ch; } .empty__title { font-family: var(--font-display); font-size: var(--fs-h4); color: var(--heading); margin-bottom: var(--s-2); }
+
+.archive { background: var(--bg-sunken); padding-block: var(--s-9); }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-5) var(--s-6); margin-bottom: var(--s-8); align-items: end; }
+.controls__chips { grid-column: 1 / -1; } .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.seg { display: inline-grid; grid-auto-flow: column; border: 1.5px solid var(--border-strong); border-radius: var(--r-pill); padding: 3px; background: var(--bg-raised); }
+.seg button { min-height: 40px; padding: 0 1.1rem; border: 0; border-radius: var(--r-pill); background: transparent; font-weight: 700; font-size: 0.88rem; transition: background var(--t-base), color var(--t-base); } .seg button[aria-pressed='true'] { background: var(--c-forest); color: var(--c-paper); }
+@media (max-width: 700px) { .controls { grid-template-columns: 1fr; } .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); padding-bottom: 6px; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; } }
+
+.egroup { margin-bottom: var(--s-8); } .egroup__title { font-size: var(--fs-h3); margin-bottom: var(--s-5); }
+.masonry { columns: 3 280px; column-gap: var(--s-6); } .masonry .ecard { break-inside: avoid; margin-bottom: var(--s-6); }
+.ecard__link { display: block; text-decoration: none; color: inherit; border-radius: var(--r-sm); transition: transform var(--t-base) var(--ease-out); } .ecard__link:hover { transform: translateY(-4px); }
+.ecard__photo { width: 100%; border-radius: var(--r-sm); }
+.ecard__photo img { position: absolute; inset: 0; }
+.ecard__body { padding: var(--s-4) 0 0; display: grid; gap: 0.15rem; }
+.ecard__cat { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: var(--accent); }
+.ecard__title { font-size: var(--fs-h4); line-height: 1.2; margin: 0.2rem 0 0.3rem; transition: color var(--t-base); } .ecard__link:hover .ecard__title { color: var(--c-rose-deep); }
+.ecard__meta { margin: 0; font-size: 0.88rem; color: var(--text-soft); } .ecard__count { margin-top: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--c-leaf-text); }
+
+
+.seg-hint { color: var(--text-soft); }

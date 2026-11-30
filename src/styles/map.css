@@ -1,0 +1,7 @@
+.map { width: 100%; height: 100%; min-height: 420px; background: var(--c-paper-deep); border-radius: var(--r-md); overflow: hidden; position: relative; }
+/* Tint the OSM tiles toward our palette — licence-compliant (attribution kept, tiles unmodified server-side) */
+.map .warm-tiles { filter: sepia(0.38) saturate(0.7) hue-rotate(-12deg) brightness(1.03) contrast(0.95); }
+.map .ol-zoom { top: 0.75rem; left: auto; right: 0.75rem; display: grid; gap: 4px; background: none; }
+.map .ol-zoom button { width: 44px; height: 44px; margin: 0; border-radius: 50%; background: var(--bg-raised); color: var(--c-forest); font-size: 1.4rem; font-weight: 600; box-shadow: var(--shadow-soft); border: 1px solid var(--border); }
+.map .ol-zoom button:hover { background: var(--c-forest); color: var(--c-paper); }
+.map .ol-attribution { font-size: 0.72rem; } .map .ol-attribution ul { color: var(--c-ink); }

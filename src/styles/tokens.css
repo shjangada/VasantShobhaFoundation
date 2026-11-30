@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Vasant Shobha Foundation — design tokens
+   One place for colour, type, space, motion. Components only use these.
+   Palette is drawn from the foundation's own marks: the leaf-green and rose of the
+   namaste logo, and the saffron / marigold / tree-green of the tree-of-learning emblem.
+   ========================================================================== */
+
+:root {
+  /* ---- Raw palette ---- */
+  --c-paper: #f6f1e6;        /* warm ivory page */
+  --c-paper-deep: #ece4d1;   /* paper in shadow, panels */
+  --c-paper-line: #d9cfb8;   /* fine rules on paper */
+  --c-forest: #1f3a2e;       /* deep forest green — identity */
+  --c-forest-deep: #15281f;  /* night green for footers / dialogs */
+  --c-forest-soft: #2c4d3e;
+  --c-leaf: #52754f;         /* logo green */
+  --c-leaf-text: #3d5f3d;    /* leaf green for small text on paper (6.4:1) */
+  --c-sage: #a9bb9b;         /* muted sage */
+  --c-sage-soft: #dde5d2;    /* tint of sage for large washes */
+  --c-marigold: #e2a23b;     /* emblem marigold, on dark */
+  --c-saffron: #d97a22;      /* emblem saffron / arch */
+  --c-rose: #b24459;         /* logo rose (a touch deeper for contrast) */
+  --c-rose-deep: #963449;
+  --c-ink: #232a25;          /* soft charcoal */
+  --c-ink-soft: #4a544d;     /* secondary text, 7.6:1 on paper */
+
+  /* ---- Semantic roles ---- */
+  --bg: var(--c-paper);
+  --bg-raised: #fbf8f1;
+  --bg-sunken: var(--c-paper-deep);
+  --bg-dark: var(--c-forest);
+  --bg-darker: var(--c-forest-deep);
+  --text: var(--c-ink);
+  --text-soft: var(--c-ink-soft);
+  --text-on-dark: #f3eee0;
+  --text-on-dark-soft: #c9d3c3;
+  --heading: var(--c-forest);
+  --border: var(--c-paper-line);
+  --border-strong: #b9ad90;
+  --border-on-dark: rgba(243, 238, 224, 0.22);
+  --accent: var(--c-rose-deep);       /* interactive emphasis on paper */
+  --accent-on-dark: var(--c-marigold);
+  --link: var(--c-forest);
+  --focus: #c25e0f;                   /* 4.5:1+ against paper and white */
+  --focus-on-dark: #f6c35f;
+  --ok: #2f6b3f;
+  --ok-bg: #e0eddc;
+  --warn: #8a4b0c;
+  --warn-bg: #f7e6c9;
+  --error: #9a2a2a;
+  --error-bg: #f6dcd8;
+
+  /* ---- Type ---- */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Manrope Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-deva: 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', serif;
+
+  /* fluid scale (min @ 360px -> max @ 1440px) */
+  --fs-hero: clamp(3.25rem, 1.2rem + 9.2vw, 7.25rem);
+  --fs-display: clamp(2.5rem, 1.3rem + 5vw, 4.5rem);
+  --fs-h2: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+  --fs-h3: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem);
+  --fs-h4: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-lead: clamp(1.15rem, 1.02rem + 0.55vw, 1.45rem);
+  --fs-body: clamp(1rem, 0.97rem + 0.15vw, 1.125rem);
+  --fs-small: 0.9rem;
+  --fs-eyebrow: 0.78rem;
+  --fs-nav: 0.9rem;
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.18;
+  --lh-body: 1.65;
+  --measure: 62ch;
+
+  /* ---- Space (4px base, used with clamp for rhythm) ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: clamp(4rem, 3rem + 5vw, 8rem);   /* section rhythm */
+  --gutter: clamp(1.25rem, 0.5rem + 3.6vw, 3.5rem);
+  --page: 1360px;
+  --nav-h: 72px;
+
+  /* ---- Shape ---- */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-pill: 999px;
+  --arch: 999px 999px 0 0;   /* the jharokha arch, our signature silhouette */
+
+  /* ---- Elevation: used only where something physically lifts ---- */
+  --shadow-soft: 0 18px 40px -22px rgba(21, 40, 31, 0.35);
+  --shadow-lift: 0 28px 60px -28px rgba(21, 40, 31, 0.45);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 200ms;
+  --t-base: 320ms;
+  --t-slow: 700ms;
+  --t-reveal: 1000ms;
+}
+
+@media (min-width: 1100px) {
+  :root { --nav-h: 80px; }
+}
