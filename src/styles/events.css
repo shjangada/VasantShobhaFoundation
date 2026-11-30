@@ -42,3 +42,11 @@
 .photowall__cap strong { font-family: var(--font-display); font-weight: 500; font-size: 1rem; line-height: 1.2; } .photowall__cap span { font-size: 0.78rem; opacity: 0.9; }
 .photowall__link:hover .photowall__cap, .photowall__link:focus-visible .photowall__cap { opacity: 1; transform: none; }
 @media (hover: none) { .photowall__cap { opacity: 1; transform: none; } }
+
+/* Phones: Sort by and View sit side by side so the first event is closer to the top */
+@media (max-width: 700px) {
+  .controls { grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--s-3); margin-bottom: var(--s-6); }
+  .controls .controls__search, .controls .controls__chips { grid-column: 1 / -1; }
+  .controls .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .controls .seg button { padding: 0 0.4rem; }
+}

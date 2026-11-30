@@ -67,7 +67,7 @@ export default function NavBar() {
   return (
     <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav__inner">
-        <Link to="/" className="brand">
+        <Link to="/" className="brand" onClick={() => { if (pathname === '/' && !hash) window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
           <span className="brand__mark"><img src={NavMark} alt="" width="40" height="40" /></span>
           <span className="brand__word"><span className="brand__name">Vasant Shobha</span> <span className="brand__sub">Foundation</span></span>
         </Link>

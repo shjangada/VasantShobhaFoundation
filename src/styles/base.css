@@ -254,3 +254,13 @@ a[target='_blank'] { overflow-wrap: anywhere; }
   .js .reveal--right { transform: translateX(46px); }
   .js .reveal--left.is-in, .js .reveal--right.is-in, .js .is-in .reveal--left, .js .is-in .reveal--right { transform: none; }
 }
+
+/* Touch: comfortable tap targets for text links (desktop with a mouse is unchanged) */
+@media (pointer: coarse) {
+  .link-arrow { min-height: 44px; }
+  .how__eg a { display: inline-flex; align-items: center; min-height: 44px; }
+  .how__eg { gap: 0 1.2rem; }
+  .footer__cols .link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .footer__legal .link { display: inline-flex; align-items: center; min-height: 44px; }
+  .map .ol-attribution button { width: 40px; height: 40px; }
+}

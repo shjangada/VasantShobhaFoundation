@@ -225,3 +225,6 @@
 
 /* Elements that slide in from the side start outside their column; clip them so they never widen the page */
 .origins, .places, .how, .doors, .wwd, .now { overflow-x: clip; }
+
+/* Phones: keep the seal fully on screen */
+@media (max-width: 860px) { .hero__seal-tap { left: -2%; bottom: 3%; width: 104px; } }

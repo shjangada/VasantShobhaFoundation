@@ -227,12 +227,16 @@ function HowWeWork({ events }) {
   );
 }
 
+const NOTE_PICK = { 'Yoga & Wellness': 'Morning Yoga (Adults)' };
+
 function WhatWeDo({ events, classes }) {
   const [focus, setFocus] = useState(0);
   const groups = useMemo(() => CATEGORY_ORDER.map((cat) => {
     const list = events.filter((e) => e.category === cat && !e.upcoming).sort(byNewest);
     const places = [...new Set(list.map((e) => e.location.split(',').slice(-1)[0].trim()))];
-    return { cat, list, places, photo: list[0]?.photo };
+    // The newest event is not always the best introduction to a category, so a few are chosen by title.
+    const pick = list.find((e) => e.title === NOTE_PICK[cat]) || list[0];
+    return { cat, list, places, photo: list[0]?.photo, note: pick?.summary, examples: [...new Set(list.map((e) => e.title))].slice(0, 3) };
   }).filter((g) => g.list.length), [events]);
   const header = useReveal();
   const g = groups[focus] || groups[0];
@@ -272,8 +276,8 @@ function WhatWeDo({ events, classes }) {
                     <span className="wwd__num">{String(i + 1).padStart(2, '0')}</span>
                     <span className="wwd__body">
                       <span className="wwd__title">{x.cat}</span>
-                      <span className="wwd__note">{x.list[0].summary}</span>
-                      <span className="wwd__eg">{x.list.slice(0, 3).map((e) => e.title).join(' · ')}</span>
+                      <span className="wwd__note">{x.note}</span>
+                      <span className="wwd__eg">{x.examples.join(' · ')}</span>
                     </span>
                     <span className="wwd__count"><b>{x.list.length}</b> {x.list.length === 1 ? 'event' : 'events'}</span>
                   </Link>

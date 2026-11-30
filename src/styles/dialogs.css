@@ -25,3 +25,12 @@
 .ev__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: auto; padding-top: var(--s-4); }
 .ev__nophoto { color: var(--text-on-dark-soft); padding: var(--s-7); }
 @media (max-width: 820px) { .ev { grid-template-columns: 1fr; } .ev__gallery { border-radius: var(--r-md) var(--r-md) 0 0; } .ev__stage { min-height: 240px; } .ev__info { padding: var(--s-5) var(--gutter) var(--s-6); } }
+
+/* Phones: a compact summary so the form starts higher up the sheet */
+@media (max-width: 820px) {
+  .reg__summary { padding: var(--s-6) var(--gutter) var(--s-4); gap: var(--s-3); }
+  .reg__title { font-size: 1.6rem; }
+  .reg__facts { grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-4); }
+  .reg__facts div { padding-bottom: var(--s-2); }
+  .reg__summary .hint { font-size: 0.82rem; }
+}

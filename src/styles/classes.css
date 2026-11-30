@@ -46,3 +46,12 @@
 }
 @media (max-width: 600px) { .filters { grid-template-columns: 1fr; } .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); padding-bottom: 6px; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; } .cls__head { grid-template-columns: minmax(0, 1fr) 1.5rem; grid-template-areas: 'name chev' 'facts facts' 'status status'; } .cls .pill { justify-self: start; margin-top: 0.3rem; } }
 .cls__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+/* Phones: the class list comes first, the photographs after it */
+@media (max-width: 700px) {
+  .classes { display: flex; flex-direction: column; }
+  .classes .page-head { order: 1; padding-bottom: var(--s-5); }
+  .classes .directory { order: 2; }
+  .classes .strip { order: 3; padding-top: var(--s-7); }
+  .classes .page-head .lead { font-size: 1.02rem; line-height: 1.55; }
+}
