@@ -51,12 +51,15 @@ function Welcome() {
     <section className="section origins" id="story" aria-labelledby="origins-title">
       <div className="wrap origins__grid">
         <div className="origins__text" ref={ref}>
-          <h2 id="origins-title" className="origins__lead reveal">
-            Welcome to the <em>Vasant Shobha</em> Foundation
+          <p className="eyebrow reveal">Our Story</p>
+          <h2 id="origins-title" className="origins__lead reveal" style={{ '--d': '60ms' }}>
+            A teacher, a doctor, and a <em>lifetime of service</em>
           </h2>
-          <div className="prose reveal" style={{ '--d': '120ms' }}>
-            <p className="origins__quote">Our classes include yoga, meditation, and special needs education, and we hold events in Mul, Chandrapur, and Nagpur.</p>
-            <Link className="link-arrow" to="/team">Our Team <Arrow /></Link>
+          <div className="prose reveal" style={{ '--d': '140ms' }}>
+            <p>Megha Jangada’s parents, Mrs. Shobha Chaware, a teacher, and Mr. Vasantrao Chaware, a doctor, devoted their lives to community service in health and education. Her brother, Dr. Rajesh Vasantrao Chaware, carries that example forward.</p>
+            <p>In 1995, Megha began teaching computer workshops in Mul. Years later, motivated by her family’s example, she started the Vasant Shobha Foundation to bring quality education and development opportunities to communities in India.</p>
+            <p>Today the work belongs to a whole team. Mangala Satish Sunkarwar, a retired headmistress, teaches young girls to read and write and teaches drawing and painting. Rashmi Adkine leads the Baal Sanskar Varga in Mul, and Smita Shinde teaches traditional values and shlokas there. Megha still teaches adult yoga and Baal-Sanskar classes, and she is joined by teachers and volunteers in Mul, Chandrapur, and Nagpur.</p>
+            <Link className="link-arrow" to="/team">Meet the whole team <Arrow /></Link>
           </div>
         </div>
         <div className="origins__art" ref={draw}>
@@ -109,6 +112,52 @@ function Chapters() {
   );
 }
 
+const HOW = [
+  {
+    label: 'Community-led',
+    title: 'Local people lead',
+    text: 'Our teachers and volunteers come from the towns where our classes meet. They know the families, the schools, and the temples. Each program is built around the group it serves, and local schools and community centers are our partners.',
+    events: ['Baal-Sanskaar Cultural Presentations', 'Career and Study Guidance Panel with Q&A'],
+  },
+  {
+    label: 'Environmental stewardship',
+    title: 'Care for the place we share',
+    text: 'Clean temples, planted trees, and saved water start with neighbors doing the work together. Our clean-ups, planting drive, and awareness talks let families of all ages take part and see the result in their own town.',
+    events: ['Temple Cleanliness Campaign', 'Community Planting Drive', 'Save Water Awareness Event'],
+  },
+  {
+    label: 'Learning across generations',
+    title: 'Something for every stage of life',
+    text: 'Children learn yoga, songs, and shlokas. Students hear from teachers and professionals about study and careers. Women celebrate Mahila Din with rangoli and conversation. Elders at Snehalay in Nagpur receive warm clothes and company.',
+    events: ['Women\'s Day (Mahila Din) Program & Rangoli Competition', 'Clothes Distribution for the Elderly', 'Morning Yoga (Adults)'],
+  },
+];
+
+function HowWeWork({ events }) {
+  const ref = useReveal();
+  const find = (t) => events.find((e) => e.title === t);
+  return (
+    <section className="section how" aria-labelledby="how-title">
+      <div className="wrap how__grid" ref={ref}>
+        <h2 id="how-title" className="how__title reveal">How We Work</h2>
+        <ol className="how__list">
+          {HOW.map((h, i) => (
+            <li key={h.label} className="how__item reveal" style={{ '--d': `${100 + i * 90}ms` }}>
+              <span className="how__num">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <p className="eyebrow">{h.label}</p>
+                <h3 className="how__h">{h.title}</h3>
+                <p className="how__text">{h.text}</p>
+                <p className="how__eg"><span>See it in:</span>{h.events.map((t) => find(t)).filter(Boolean).map((e) => <Link key={e.slug} className="link" to={`/events/${e.slug}`}>{e.title}</Link>)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 function WhatWeDo({ events, classes }) {
   const [focus, setFocus] = useState(0);
   const groups = useMemo(() => CATEGORY_ORDER.map((cat) => {
@@ -126,7 +175,7 @@ function WhatWeDo({ events, classes }) {
         </div>
 
         <div className="wwd__block">
-          <div className="wwd__label"><h3>Classes</h3><p>We offer a diverse range of enriching and engaging courses designed to enhance your skills, spark creativity, and grow a love of learning.</p><Link className="link-arrow" to="/classes">Classes <Arrow /></Link></div>
+          <div className="wwd__label"><h3>Classes</h3><p>Weekly classes for children, young people, and adults.</p><Link className="link-arrow" to="/classes">Classes <Arrow /></Link></div>
           <ul className="wwd__classes">
             {classes.map((c) => (
               <li key={c.id}>
@@ -240,6 +289,7 @@ export default function Home() {
       <Hero />
       <Welcome />
       <Chapters />
+      {events.data && <HowWeWork events={events.data} />}
       {events.data && classes.data && <WhatWeDo events={events.data} classes={classes.data} />}
       {events.data && <Moments events={events.data} />}
       <Doors />

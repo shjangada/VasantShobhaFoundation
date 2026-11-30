@@ -90,7 +90,7 @@ function Week({ classes, selectedId, onPick }) {
 }
 
 export default function Classes() {
-  usePageMeta({ title: 'Classes', path: '/classes', description: 'We offer a diverse range of enriching and engaging courses designed to enhance your skills, spark creativity, and grow a love of learning. Search and sign up for classes.' });
+  usePageMeta({ title: 'Classes', path: '/classes', description: 'Yoga, meditation, and Baal-Sanskar classes for children and young people, plus adult classes, from the Vasant Shobha Foundation. Search by age group and location, then sign up.' });
   const { data, status } = useAsync(loadClasses, []);
   const [params, setParams] = useSearchParams();
   const [selectedId, setSelectedId] = useState(null);
@@ -129,7 +129,7 @@ export default function Classes() {
     <main id="main" className="classes">
       <header className="page-head wrap" ref={head}>
         <h1 className="page-title reveal">Classes</h1>
-        <p className="lead reveal" style={{ '--d': '80ms' }}>We offer a diverse range of enriching and engaging courses designed to enhance your skills, spark creativity, and grow a love of learning. Whether you’re looking to develop a new hobby, advance your career, or simply meet like-minded individuals, our classes provide the perfect environment for growth and exploration.</p>
+        <p className="lead reveal" style={{ '--d': '80ms' }}>Children and young people take part in yoga, meditation, and Baal-Sanskar classes, where they learn songs, shlokas, and traditional values. Adults have their own yoga and meditation classes, and classes in women’s education and nursing education. Between sessions, the same groups come together for drawing days, career panels with local teachers, clean-ups, and Women’s Day programs.</p>
       </header>
 
       <div className="strip" aria-label="Photographs from our classes and programmes">
