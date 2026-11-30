@@ -2,9 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Seal } from './Motifs';
 import { SITE } from '../hooks/page';
+import { useI18n } from '../i18n';
 import '../styles/chrome.css';
 
 export default function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="footer on-dark">
       <div className="wrap footer__top">
@@ -17,7 +19,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer__cols">
         <nav aria-label="Footer">
-          <h2 className="footer__h">Information</h2>
+          <h2 className="footer__h">{t('footer.information')}</h2>
           <ul>
             <li><Link className="link" to="/team">Team</Link></li>
             <li><Link className="link" to="/classes">Classes</Link></li>
@@ -25,7 +27,7 @@ export default function Footer() {
           </ul>
         </nav>
         <div>
-          <h2 className="footer__h">Get Involved</h2>
+          <h2 className="footer__h">{t('footer.getInvolved')}</h2>
           <ul>
             <li><Link className="link" to="/involved">Locations</Link></li>
             <li><Link className="link" to="/involved#contact">Contact</Link></li>
@@ -34,7 +36,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap footer__legal">
-        <span>© {new Date().getFullYear()} <Link className="link" to="/">Vasant Shobha Foundation</Link>. All Rights Reserved.</span>
+        <span>© {new Date().getFullYear()} <Link className="link" to="/">Vasant Shobha Foundation</Link>. {t('footer.rights')}</span>
       </div>
     </footer>
   );

@@ -135,7 +135,7 @@ main { flex: 1 0 auto; }
 .js .split-lines .line > span { display: block; transform: translateY(105%); transition: transform 1100ms var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms + var(--d, 0ms)); }
 .js .split-lines.is-in .line > span { transform: none; }
 .js .clip-reveal { clip-path: inset(0 0 100% 0); transition: clip-path 1300ms var(--ease-out); }
-.js .clip-reveal.is-in { clip-path: inset(0 0 0 0); }
+.js .clip-reveal.is-in, .js .is-in .clip-reveal { clip-path: inset(0 0 0 0); }
 
 /* ---- Dialog (shared by registration, event detail, mobile menu) ---- */
 .dialog-backdrop {
@@ -210,3 +210,14 @@ body.is-locked { overflow: hidden; }
   .ecard__link:hover, .slot:hover, .brand:hover .brand__mark { transform: none; }
   .cls__head:hover, .wwd__classes li:hover, .doors__list a:hover { padding-left: initial; padding-inline: initial; background: none; }
 }
+
+/* ---- Details ---- */
+::selection { background: var(--c-marigold); color: var(--c-forest-deep); }
+h1, h2, h3, h4, .lead, .origins__quote { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+main { animation: page-in 640ms var(--ease-out) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
+.notfound { padding-top: calc(var(--nav-h) + var(--s-8)); padding-bottom: var(--s-9); min-height: 70vh; }
+.notfound__links { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+input[type='search']::-webkit-search-cancel-button { cursor: pointer; }
+a[target='_blank'] { overflow-wrap: anywhere; }

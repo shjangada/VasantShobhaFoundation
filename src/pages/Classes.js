@@ -128,13 +128,13 @@ export default function Classes() {
   return (
     <main id="main" className="classes">
       <header className="page-head wrap" ref={head}>
-        <h1 className="page-title reveal">Classes</h1>
-        <p className="lead reveal" style={{ '--d': '80ms' }}>Children and young people take part in yoga, meditation, and Baal-Sanskar classes, where they learn songs, shlokas, and traditional values. Adults have their own yoga and meditation classes, and classes in women’s education and nursing education. Between sessions, the same groups come together for drawing days, career panels with local teachers, clean-ups, and Women’s Day programs.</p>
+        <h1 className="page-title">Classes</h1>
+        <p className="lead">Children and young people take part in yoga, meditation, and Baal-Sanskar classes, where they learn songs, shlokas, and traditional values. Adults have their own yoga and meditation classes, and classes in women’s education and nursing education. Between sessions, the same groups come together for drawing days, career panels with local teachers, clean-ups, and Women’s Day programs.</p>
       </header>
 
       <div className="strip" aria-label="Photographs from our classes and programmes">
         <div className="strip__track">
-          {CLASS_PHOTOS.map((p, i) => <Photo key={p.src} src={p.src} alt={p.alt} sizes="(min-width: 900px) 24vw, 60vw" className={`strip__photo ${i % 2 ? 'is-tall' : ''}`} />)}
+          {CLASS_PHOTOS.map((p, i) => <Photo key={p.src} src={p.src} alt={p.alt} sizes="(min-width: 900px) 24vw, 60vw" className={`strip__photo ${i % 2 ? 'is-tall' : ''}`} eager={i < 3} />)}
         </div>
       </div>
 

@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Photo from '../components/Photo';
-import { Seal, ArchPath, Arrow } from '../components/Motifs';
+import { Seal, ArchPath, Arrow, Vine } from '../components/Motifs';
 import { useReveal, useScrollProgress } from '../hooks/motion';
 import { useAsync } from '../hooks/useAsync';
 import { usePageMeta } from '../hooks/page';
-import { loadEvents, CATEGORY_ORDER, byNewest } from '../data/events';
+import { useI18n } from '../i18n';
+import { loadEvents, CATEGORY_ORDER, byNewest, byOldest } from '../data/events';
 import { loadClasses, scheduleLabel } from '../data/classes';
 import { CHAPTERS } from '../data/site';
 import '../styles/home.css';
@@ -15,6 +16,7 @@ const HERO_EMBLEM = 'https://i.imgur.com/4DKMr6Z.png';
 const Line = ({ children, i }) => <span className="line"><span style={{ '--i': i }}>{children}</span></span>;
 
 function Hero() {
+  const { t } = useI18n();
   const ref = useScrollProgress({ mode: 'leave' });
   return (
     <section className="hero" ref={ref} aria-labelledby="hero-title">
@@ -27,8 +29,8 @@ function Hero() {
           <p className="hero__deva deva" lang="mr">वसंत शोभा फाउंडेशन</p>
           <p className="lead hero__lead">We provide quality education to people of all ages. Our classes meet in Mul, Chandrapur, and Nagpur, Maharashtra.</p>
           <div className="hero__actions">
-            <Link className="btn" to="/events">Explore Events <Arrow /></Link>
-            <Link className="btn btn--ghost" to="/involved">Get Involved</Link>
+            <Link className="btn" to="/events">{t('hero.events')} <Arrow /></Link>
+            <Link className="btn btn--ghost" to="/involved">{t('hero.involved')}</Link>
           </div>
         </div>
         <div className="hero__art">
@@ -36,10 +38,46 @@ function Hero() {
           <div className="hero__arch">
             <Photo src={HERO_EMBLEM} alt="The Vasant Shobha Foundation emblem: a tree of learning rising from an open book and a lotus" sizes="(min-width: 960px) 40vw, 90vw" eager fit="contain" className="hero__photo" />
           </div>
+          <Photo src="https://i.imgur.com/R56hfXl.jpeg" alt="Children playing harmonium and tabla at a Baal-Sanskaar presentation" sizes="(min-width: 960px) 22vw, 50vw" eager className="hero__snap" ratio="4 / 3" />
           <Seal className="hero__seal" />
         </div>
       </div>
       <a href="#story" className="hero__scroll" aria-label="Scroll to our story"><span /></a>
+    </section>
+  );
+}
+
+function HappeningNow({ events, classes }) {
+  const ref = useReveal();
+  const upcoming = events.filter((e) => e.upcoming).sort(byOldest);
+  const recent = events.filter((e) => !e.upcoming).sort(byNewest).slice(0, 3);
+  const open = classes.filter((c) => c.open);
+  return (
+    <section className="section now" aria-labelledby="now-title">
+      <div className="wrap now__grid" ref={ref}>
+        <h2 id="now-title" className="now__title reveal">What’s Happening</h2>
+        <div className="now__col reveal" style={{ '--d': '80ms' }}>
+          <h3 className="now__h">Upcoming Events</h3>
+          {upcoming.length ? (
+            <ul className="now__list">{upcoming.map((e) => <li key={e.slug}><Link to={`/events/${e.slug}`}><strong>{e.title}</strong><span>{e.time} · {e.location}</span></Link></li>)}</ul>
+          ) : <p className="now__empty">No upcoming events right now. Explore past programs below.</p>}
+        </div>
+        <div className="now__col reveal" style={{ '--d': '160ms' }}>
+          <h3 className="now__h">Class Open</h3>
+          {open.length ? (
+            <ul className="now__list">{open.map((c) => <li key={c.id}><Link to={`/classes?q=${encodeURIComponent(c.name)}&place=${encodeURIComponent(c.location.replace(', MH', ''))}`}><strong>{c.name}</strong><span>{c.ageGroup} · {c.location.replace(', MH', '')} · {scheduleLabel(c)}</span></Link></li>)}</ul>
+          ) : <p className="now__empty">All classes are full right now.</p>}
+        </div>
+        <div className="now__col now__col--recent reveal" style={{ '--d': '240ms' }}>
+          <h3 className="now__h">Past Events</h3>
+          <ul className="now__recent">{recent.map((e) => (
+            <li key={e.slug}><Link to={`/events/${e.slug}`}>
+              <Photo src={e.photo} alt="" sizes="120px" className="now__thumb" ratio="1 / 1" />
+              <span><strong>{e.title}</strong><span>{e.time}</span></span>
+            </Link></li>))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }
@@ -53,18 +91,20 @@ function Welcome() {
         <div className="origins__text" ref={ref}>
           <p className="eyebrow reveal">Our Story</p>
           <h2 id="origins-title" className="origins__lead reveal" style={{ '--d': '60ms' }}>
-            A teacher, a doctor, and a <em>lifetime of service</em>
+            Jamni had no school and <em>no teacher.</em>
           </h2>
           <div className="prose reveal" style={{ '--d': '140ms' }}>
-            <p>Megha Jangada’s parents, Mrs. Shobha Chaware, a teacher, and Mr. Vasantrao Chaware, a doctor, devoted their lives to community service in health and education. Her brother, Dr. Rajesh Vasantrao Chaware, carries that example forward.</p>
-            <p>In 1995, Megha began teaching computer workshops in Mul. Years later, motivated by her family’s example, she started the Vasant Shobha Foundation to bring quality education and development opportunities to communities in India.</p>
-            <p>Today the work belongs to a whole team. Mangala Satish Sunkarwar, a retired headmistress, teaches young girls to read and write and teaches drawing and painting. Rashmi Adkine leads the Baal Sanskar Varga in Mul, and Smita Shinde teaches traditional values and shlokas there. Megha still teaches adult yoga and Baal-Sanskar classes, and she is joined by teachers and volunteers in Mul, Chandrapur, and Nagpur.</p>
+            <p>Mrs. Shobha Chaware began her teaching career in her hometown of Jamni, which lacked both. She went on to teach for 37 years in Mul, where she specialized in science and organized fairs for the entire school. She taught other members of her community to read and write, and she has even taught Marathi to children in America during visits.</p>
+            <p>Her family gave the foundation its start. Mrs. Chaware and Mr. Vasantrao Chaware, a doctor, devoted their lives to community service in education and health. Their daughter, Megha Jangada, began teaching computer workshops in Mul in 1995, and years later started the Vasant Shobha Foundation, motivated by her family’s example. Her brother, Dr. Rajesh Vasantrao Chaware, carries that example forward.</p>
+            <p>Today the work belongs to a whole team. Mangala Satish Sunkarwar, a retired headmistress, teaches young girls to read and write and teaches drawing and painting. Rashmi Adkine leads the Baal Sanskar Varga in Mul, and Smita Shinde teaches traditional values and shlokas there. Teachers and volunteers in Mul, Chandrapur, and Nagpur carry the classes and events.</p>
             <Link className="link-arrow" to="/team">Meet the whole team <Arrow /></Link>
           </div>
         </div>
         <div className="origins__art" ref={draw}>
-          <ArchPath className="origins__path" />
-          <Photo src="https://i.imgur.com/SK1C6Rz.jpeg" alt="Members of the foundation gathered together in front of the Vasant Shobha Foundation banner" sizes="(min-width: 960px) 34vw, 70vw" className="origins__main" ratio="4 / 5" />
+          <figure className="origins__plate">
+            <Photo src="https://i.imgur.com/4oUarys.png" alt="Portrait of Mrs. Shobha Chaware" sizes="(min-width: 960px) 32vw, 70vw" className="origins__main" ratio="5 / 6" position="50% 25%" />
+            <figcaption><strong>Mrs. Shobha Chaware</strong><span>Taught in Mul for 37 years</span></figcaption>
+          </figure>
           <Photo src="https://i.imgur.com/1oLYpEi.jpeg" alt="Volunteers and children after a temple cleanliness campaign in Mul" sizes="30vw" className="origins__inset" ratio="4 / 3" />
         </div>
       </div>
@@ -219,35 +259,88 @@ function WhatWeDo({ events, classes }) {
   );
 }
 
-function Moments({ events }) {
-  const scroller = useRef(null);
-  const frames = useMemo(() => {
-    // One photograph per event first (newest first), then second and third photographs — so the strip shows variety.
-    const sorted = [...events].filter((e) => !e.upcoming).sort(byNewest);
-    const out = [];
-    [0, 1, 2].forEach((n) => sorted.forEach((e) => { if (e.photos[n]) out.push({ src: e.photos[n], title: e.title, place: e.location, key: `${e.slug}-${n}` }); }));
-    return out.slice(0, 18);
-  }, [events]);
-  const by = (dir) => scroller.current?.scrollBy({ left: dir * Math.min(560, scroller.current.clientWidth * 0.8), behavior: 'smooth' });
+const PLACES = [
+  { name: 'Mul', match: /\bMul\b/i, photoOf: 'Temple Cleanliness Campaign', alt: 'Volunteers and children after a temple cleanliness campaign in Mul' },
+  { name: 'Chandrapur', match: /Chandrapur/i, photoOf: "Women's Day (Mahila Din) Program & Rangoli Competition", alt: 'Women and girls gathered for Mahila Din in Chandrapur' },
+  { name: 'Nagpur', match: /Nagpur/i, zoomImg: true, photoOf: 'Clothes Distribution for the Elderly', alt: 'Residents of Snehalay Old Age Home in Nagpur' },
+  { name: 'Edison', sub: 'New Jersey, USA', short: 'Edison', match: /Edison/i, photoOf: 'Yoga', alt: 'Community yoga at the Minnie B. Veal Center in Edison, New Jersey' },
+];
+
+function Places({ events, classes }) {
   const head = useReveal();
+  const rows = PLACES.map((p) => {
+    const evs = events.filter((e) => !e.upcoming && p.match.test(e.location));
+    const cls = classes.filter((c) => p.match.test(c.location));
+    const venues = [...new Set(evs.map((e) => e.location.split(',')[0].trim()).filter((v) => !p.match.test(v) || /Mandal|Mandir|Temple|Center|Home|Vidyalay/i.test(v)))];
+    const photo = (events.find((e) => e.title === p.photoOf && p.match.test(e.location)) || evs[0])?.photo;
+    return { ...p, evs, cls, venues, photo };
+  });
   return (
-    <section className="moments section" aria-labelledby="moments-title">
-      <div className="wrap moments__head" ref={head}>
-        <div><h2 id="moments-title" className="reveal">Past Events</h2></div>
-        <div className="moments__nav">
-          <button type="button" className="round-btn" onClick={() => by(-1)} aria-label="Scroll photographs left"><Arrow /></button>
-          <button type="button" className="round-btn" onClick={() => by(1)} aria-label="Scroll photographs right"><Arrow /></button>
-        </div>
+    <section className="section places" aria-labelledby="places-title">
+      <div className="wrap" ref={head}>
+        <h2 id="places-title" className="places__title reveal">Where We Work</h2>
       </div>
-      <div className="moments__scroller" ref={scroller} tabIndex={0} role="region" aria-label="Photographs from past events, scrolls horizontally">
-        {frames.map((f, i) => (
-          <figure key={f.key} className={`moment ${i % 3 === 1 ? 'moment--tall' : ''}`}>
-            <Photo src={f.src} alt={`${f.title}, ${f.place}`} sizes="(min-width: 960px) 28vw, 70vw" className="moment__photo" zoom />
-            <figcaption><strong>{f.title}</strong><span>{f.place}</span></figcaption>
-          </figure>
+      <ol className="places__list">
+        {rows.map((r, i) => (
+          <li key={r.name} className={`place ${i % 2 ? 'is-flipped' : ''}`}>
+            <PlaceRow r={r} />
+          </li>
         ))}
-        <Link to="/events" className="moment moment--end"><span>Events</span><Arrow /></Link>
+      </ol>
+    </section>
+  );
+}
+
+function PlaceRow({ r }) {
+  const ref = useReveal({ threshold: 0.15 });
+  return (
+    <div className="wrap place__grid" ref={ref}>
+      <div className="place__text">
+        <h3 className="place__name reveal">{r.name}{r.sub && <small className="place__sub">{r.sub}</small>}</h3>
+        <p className="place__stats reveal" style={{ '--d': '80ms' }}>
+          {r.cls.length > 0 && <span><b>{r.cls.length}</b> {r.cls.length === 1 ? 'class' : 'classes'}</span>}
+          <span><b>{r.evs.length}</b> {r.evs.length === 1 ? 'event' : 'events'}</span>
+        </p>
+        {r.venues.length > 0 && <p className="place__venues reveal" style={{ '--d': '140ms' }}>{r.venues.join(', ')}</p>}
+        <Link className="link-arrow reveal" style={{ '--d': '200ms' }} to={`/events?q=${encodeURIComponent(r.short || r.name)}`}>Events in {r.short || r.name} <Arrow /></Link>
       </div>
+      {r.photo && <Photo src={r.photo} alt={r.alt} sizes="(min-width: 960px) 46vw, 92vw" className="place__photo clip-reveal" ratio="3 / 2" imgStyle={r.zoomImg ? { transform: 'scale(1.32)' } : undefined} zoom />}
+    </div>
+  );
+}
+
+const PLATES = [
+  { t: 'Morning Yoga (Adults)', i: 2, cls: 'full', alt: 'Adults seated in rows on a tiled courtyard during morning yoga in Mul' },
+  { t: 'Temple Cleanliness Campaign', i: 0, cls: 'p2', alt: 'Children and volunteers holding brooms and buckets after cleaning a temple in Mul' },
+  { t: "Women's Day (Mahila Din) Program & Rangoli Competition", i: 1, cls: 'p3', alt: 'Women and girls at the Mahila Din program in Chandrapur' },
+  { t: 'Baal-Sanskaar Cultural Presentations', i: 4, cls: 'p4', alt: 'Children in costume performing at a Baal-Sanskaar presentation' },
+  { t: 'Career and Study Guidance Panel with Q&A', i: 0, cls: 'p5', alt: 'Teachers and professionals seated before a hall of students at the career panel' },
+  { t: 'Painting (Activity + Snacks)', i: 0, cls: 'p6', alt: 'Children’s drawing about saving the earth and saving water' },
+];
+
+function Exhibition({ events }) {
+  const head = useReveal();
+  const frames = PLATES.map((p, n) => {
+    const e = events.find((x) => x.title === p.t);
+    return e ? { ...p, n: n + 1, e, src: e.photos[p.i] || e.photo } : null;
+  }).filter(Boolean);
+  const [first, ...rest] = frames;
+  const Plate = ({ f }) => (
+    <figure className={`plate plate--${f.cls}`}>
+      <Link to={`/events/${f.e.slug}`} className="plate__link">
+        <Photo src={f.src} alt={f.alt} sizes={f.cls === 'full' ? '100vw' : '(min-width: 960px) 55vw, 92vw'} className="plate__photo" zoom />
+      </Link>
+      <figcaption><span className="plate__n">{String(f.n).padStart(2, '0')}</span><strong>{f.e.title}</strong><span>{f.e.location} · {f.e.time}</span></figcaption>
+    </figure>
+  );
+  return (
+    <section className="exhibit" aria-labelledby="exhibit-title">
+      <div className="wrap exhibit__head" ref={head}>
+        <h2 id="exhibit-title" className="reveal">Past Events</h2>
+        <Link className="link-arrow reveal" to="/events">All {events.filter((e) => !e.upcoming).length} events <Arrow /></Link>
+      </div>
+      {first && <Plate f={first} />}
+      <div className="wrap exhibit__grid">{rest.map((f) => <Plate key={f.n} f={f} />)}</div>
     </section>
   );
 }
@@ -277,6 +370,7 @@ function Doors() {
 }
 
 export default function Home() {
+  const mainRef = useScrollProgress({ mode: 'page' });
   usePageMeta({
     title: null,
     path: '/',
@@ -285,13 +379,16 @@ export default function Home() {
   const events = useAsync(loadEvents, []);
   const classes = useAsync(loadClasses, []);
   return (
-    <main id="main">
+    <main id="main" className="home" ref={mainRef}>
+      <Vine />
       <Hero />
+      {events.data && classes.data && <HappeningNow events={events.data} classes={classes.data} />}
       <Welcome />
       <Chapters />
+      {events.data && classes.data && <Places events={events.data} classes={classes.data} />}
       {events.data && <HowWeWork events={events.data} />}
       {events.data && classes.data && <WhatWeDo events={events.data} classes={classes.data} />}
-      {events.data && <Moments events={events.data} />}
+      {events.data && <Exhibition events={events.data} />}
       <Doors />
     </main>
   );

@@ -78,7 +78,7 @@ export function useScrollProgress({ mode = 'cross', disabled = false } = {}) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
-    if (disabled || prefersReducedMotion()) { el.style.setProperty('--p', mode === 'leave' ? '0' : '0.5'); return undefined; }
+    if (disabled || prefersReducedMotion()) { el.style.setProperty('--p', mode === 'leave' ? '0' : mode === 'page' ? '1' : '0.5'); return undefined; }
     let visible = true;
     const io = 'IntersectionObserver' in window
       ? new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) update(); }, { rootMargin: '25% 0px' })
@@ -89,7 +89,8 @@ export function useScrollProgress({ mode = 'cross', disabled = false } = {}) {
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       let p;
-      if (mode === 'leave') p = -r.top / Math.max(1, r.height);
+      if (mode === 'page') p = -r.top / Math.max(1, r.height - vh);
+      else if (mode === 'leave') p = -r.top / Math.max(1, r.height);
       else p = (vh - r.top) / (vh + r.height);
       el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
     }

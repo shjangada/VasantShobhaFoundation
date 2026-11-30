@@ -55,8 +55,8 @@ function Featured({ event, upcoming, onRegister }) {
 }
 
 /* ---------- Detail dialog ---------- */
-function EventDialog({ event, onClose, onRegister }) {
-  const [i, setI] = useState(0);
+function EventDialog({ event, onClose, onRegister, startAt = 0 }) {
+  const [i, setI] = useState(Math.min(Math.max(0, startAt), Math.max(0, event.photos.length - 1)));
   const photos = event.photos;
   const step = useCallback((d) => setI((x) => (x + d + photos.length) % photos.length), [photos.length]);
   useEffect(() => {
@@ -137,7 +137,8 @@ export default function Events() {
   const category = params.get('category') || 'All';
   const year = params.get('year') || 'All';
   const q = params.get('q') || '';
-  const group = params.get('by') === 'date' ? 'date' : 'activity';
+  const group = ['date', 'photos'].includes(params.get('by')) ? params.get('by') : 'activity';
+  const startAt = Number(params.get('photo')) || 0;
 
   const setParam = (key, value, def = 'All') => {
     const next = new URLSearchParams(params);
@@ -190,7 +191,12 @@ export default function Events() {
     description: 'Upcoming and past events of the Vasant Shobha Foundation, by activity and by date, with photographs.',
   });
 
-  const closeDetail = () => navigate({ pathname: '/events', search: params.toString() ? `?${params}` : '' }, { replace: false });
+  const closeDetail = () => {
+    const next = new URLSearchParams(params);
+    next.delete('photo');
+    navigate({ pathname: '/events', search: next.toString() ? `?${next}` : '' });
+  };
+  const allPhotos = useMemo(() => filtered.flatMap((e) => e.photos.map((p, n) => ({ e, p, n }))), [filtered]);
   const register = (e) => setRegistering(e);
 
   return (
@@ -231,6 +237,7 @@ export default function Events() {
                 <div className="seg" role="group" aria-labelledby="grp-label">
                   <button type="button" aria-pressed={group === 'activity'} onClick={() => setParam('by', 'activity', 'activity')}>Activity</button>
                   <button type="button" aria-pressed={group === 'date'} onClick={() => setParam('by', 'date', 'activity')}>Date</button>
+                  <button type="button" aria-pressed={group === 'photos'} onClick={() => setParam('by', 'photos', 'activity')}>Photographs</button>
                 </div>
               </div>
               <div className="field controls__chips">
@@ -249,10 +256,22 @@ export default function Events() {
               </div>
             </div>
 
-            {groups.length === 0 && (
+            {(group === 'photos' ? filtered.length === 0 : groups.length === 0) && (
               <div className="empty"><p className="empty__title">No events match this filter.</p><button type="button" className="btn btn--sm btn--ghost" onClick={() => setParams({}, { replace: true })}>Clear filters</button></div>
             )}
-            {groups.map((g) => (
+            {group === 'photos' && filtered.length > 0 && (
+              <ul className="photowall" aria-label="Photographs from past events">
+                {allPhotos.map(({ e, p, n }) => (
+                  <li key={`${e.slug}-${n}`} className="photowall__item">
+                    <Link to={`/events/${e.slug}?${new URLSearchParams({ ...Object.fromEntries(params), photo: n })}`} className="photowall__link">
+                      <Photo src={p} alt={`${e.title}, photograph ${n + 1}`} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" className="photowall__img" ratio={Math.min(1.6, Math.max(0.7, resolvePhoto(p).ratio || 1.33))} zoom />
+                      <span className="photowall__cap"><strong>{e.title}</strong><span>{e.location.split(',')[0]} · {e.year}</span></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {group !== 'photos' && groups.map((g) => (
               <section key={g.key} className="egroup" aria-label={g.label}>
                 <h3 className="egroup__title">{g.label}<span className="count-pill">{g.items.length}</span></h3>
                 <div className="masonry">{g.items.map((e, n) => <EventCard key={e.slug} event={e} size={n % 5 === 0 ? 'l' : 'm'} />)}</div>
@@ -265,7 +284,7 @@ export default function Events() {
       {slug && events && !active && (
         <Dialog titleId="nf-title" onClose={closeDetail}><div className="reg__summary" style={{ borderRadius: 12 }}><h2 id="nf-title">We couldn’t find that event</h2><p>The link may be out of date. Browse the archive instead.</p><button type="button" className="btn btn--sm" onClick={closeDetail}>Back to events</button></div></Dialog>
       )}
-      {active && !registering && <EventDialog event={active} onClose={closeDetail} onRegister={register} />}
+      {active && !registering && <EventDialog key={active.slug + startAt} event={active} startAt={startAt} onClose={closeDetail} onRegister={register} />}
       {registering && (
         <RegisterDialog
           kind="event" title={registering.title}

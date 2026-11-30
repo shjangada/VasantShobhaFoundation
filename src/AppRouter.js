@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import NotFound from './pages/NotFound';
 
 const Team = lazy(() => import('./pages/Team'));
 const Classes = lazy(() => import('./pages/Classes'));
@@ -40,7 +41,7 @@ export default function AppRouter() {
           <Route path="/events/:slug" element={<Events />} />
           <Route path="/involved" element={<GetInvolved />} />
           <Route path="/contact" element={<Navigate to="/involved#contact" replace />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
       <Footer />

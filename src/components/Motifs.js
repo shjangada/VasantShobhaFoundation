@@ -52,3 +52,43 @@ export const CloseIcon = () => (
     <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
   </svg>
 );
+
+/**
+ * Vine: a stem that grows up the left margin as the visitor reads, putting out leaves along the way
+ * and opening a lotus (from the emblem) as the page ends. Driven by --p on its container (0 → 1).
+ * Purely decorative; with reduced motion it is shown fully grown.
+ */
+const LEAVES = [
+  { y: 700, t: 0.08, side: -1 }, { y: 610, t: 0.2, side: 1 }, { y: 520, t: 0.32, side: -1 },
+  { y: 430, t: 0.44, side: 1 }, { y: 340, t: 0.56, side: -1 }, { y: 250, t: 0.68, side: 1 },
+  { y: 170, t: 0.78, side: -1 }, { y: 110, t: 0.86, side: 1 },
+];
+export function Vine() {
+  const id = useId().replace(/:/g, '');
+  const d = 'M20 790 C 8 740, 32 700, 20 650 S 8 560, 20 510 S 32 420, 20 370 S 8 280, 20 230 S 32 150, 20 110 L20 88';
+  return (
+    <div className="vine" aria-hidden="true">
+      <div className="vine__sticky">
+        <svg viewBox="0 0 40 800" preserveAspectRatio="xMidYMax meet" fill="none" focusable="false">
+          <defs>
+            <mask id={`vm-${id}`}><path d={d} pathLength="1" className="vine__reveal" stroke="#fff" strokeWidth="10" /></mask>
+          </defs>
+          <path d={d} className="vine__stem" mask={`url(#vm-${id})`} />
+          {LEAVES.map((l) => (
+            <g key={l.y} transform={`translate(20 ${l.y}) scale(${l.side * 1.15} 1.15)`}>
+              <g className="vine__leaf" style={{ '--t': l.t }}>
+                <path d="M0 0 C 10 -14, 24 -14, 30 -4 C 22 8, 8 10, 0 0Z" />
+                <path d="M2 0 L24 -4" className="vine__vein" />
+              </g>
+            </g>
+          ))}
+          <g className="vine__lotus" transform="translate(20 78) scale(0.9)">
+            <path className="petal petal--l" d="M0 0 C -16 -8, -20 -26, -8 -38 C -4 -24, -2 -12, 0 0Z" />
+            <path className="petal petal--r" d="M0 0 C 16 -8, 20 -26, 8 -38 C 4 -24, 2 -12, 0 0Z" />
+            <path className="petal petal--c" d="M0 0 C -9 -14, -6 -34, 0 -46 C 6 -34, 9 -14, 0 0Z" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  );
+}

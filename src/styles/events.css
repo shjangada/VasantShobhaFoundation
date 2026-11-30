@@ -4,12 +4,12 @@
 
 .featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: center; padding-bottom: var(--s-9); }
 .featured__art { position: relative; } 
-.featured__photo { position: relative; z-index: 1; aspect-ratio: 4 / 3.2; border-radius: 200px 200px 8px 8px; box-shadow: var(--shadow-lift); }
+.featured__photo { position: relative; z-index: 1; aspect-ratio: 4 / 3.2; border-radius: 8px; box-shadow: var(--shadow-lift); }
 .featured__title { font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.03em; margin-bottom: var(--s-5); }
 .featured__meta { color: var(--text-soft); margin-bottom: var(--s-4); } .featured__meta strong { color: var(--heading); }
 .featured__summary { max-width: 46ch; font-size: var(--fs-lead); line-height: 1.5; color: var(--text-soft); margin-bottom: var(--s-6); }
 .featured__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-@media (max-width: 900px) { .featured { grid-template-columns: 1fr; gap: var(--s-6); } .featured__photo { border-radius: 120px 120px 8px 8px; } }
+@media (max-width: 900px) { .featured { grid-template-columns: 1fr; gap: var(--s-6); } .featured__photo { border-radius: 8px; } }
 
 .upcoming { padding-bottom: var(--s-9); } .upcoming__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-6); }
 .empty { padding: var(--s-6); border: 1.5px dashed var(--border-strong); border-radius: var(--r-md); color: var(--text-soft); max-width: 62ch; } .empty__title { font-family: var(--font-display); font-size: var(--fs-h4); color: var(--heading); margin-bottom: var(--s-2); }
@@ -33,3 +33,12 @@
 
 
 .seg-hint { color: var(--text-soft); }
+
+.photowall { columns: 4 220px; column-gap: var(--s-4); }
+.photowall__item { break-inside: avoid; margin-bottom: var(--s-4); }
+.photowall__link { position: relative; display: block; text-decoration: none; color: inherit; border-radius: 3px; overflow: hidden; }
+.photowall__img { width: 100%; border-radius: 3px; }
+.photowall__cap { position: absolute; inset: auto 0 0 0; display: grid; padding: 2.2rem 0.8rem 0.7rem; background: linear-gradient(to top, rgba(21, 40, 31, 0.82), transparent); color: #fff; opacity: 0; transform: translateY(6px); transition: opacity var(--t-base), transform var(--t-base) var(--ease-out); }
+.photowall__cap strong { font-family: var(--font-display); font-weight: 500; font-size: 1rem; line-height: 1.2; } .photowall__cap span { font-size: 0.78rem; opacity: 0.9; }
+.photowall__link:hover .photowall__cap, .photowall__link:focus-visible .photowall__cap { opacity: 1; transform: none; }
+@media (hover: none) { .photowall__cap { opacity: 1; transform: none; } }

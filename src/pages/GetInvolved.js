@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Arrow } from '../components/Motifs';
 import { useReveal } from '../hooks/motion';
 import { useAsync } from '../hooks/useAsync';
+import { useIframeStatus } from '../hooks/useIframeStatus';
 import { usePageMeta, SITE } from '../hooks/page';
 import { loadClasses, scheduleLabel } from '../data/classes';
 import { geocode, GeocodeError } from '../data/geocode';
@@ -52,7 +53,7 @@ function Finder() {
   const search = async (e) => {
     e?.preventDefault();
     setError('');
-    if (!query.trim()) { setUser(null); return; }
+    if (!query.trim()) { if (user) setUser(null); else setError('Enter a town, city, PIN code, or ZIP code.'); return; }
     setBusy(true);
     try { setUser(await geocode(query)); }
     catch (err) { if (err instanceof GeocodeError) setError(err.message); else setError('Something went wrong while searching. Please try again.'); setUser(null); }
@@ -95,8 +96,8 @@ function Finder() {
         <h2 id="finder-title" className="finder__title">Find Classes Near You</h2>
         <form className="finder__form" onSubmit={search} noValidate>
           <div className="field finder__q">
-            <label htmlFor="f-q">Zip Code</label>
-            <input id="f-q" className="input" type="search" autoComplete="postal-code" placeholder="Enter Zip Code" value={query} onChange={(e) => setQuery(e.target.value)} aria-describedby="f-err" aria-invalid={Boolean(error)} />
+            <label htmlFor="f-q">PIN Code or ZIP Code</label>
+            <input id="f-q" className="input" type="search" autoComplete="postal-code" placeholder="e.g. 442401 or 08817" value={query} onChange={(e) => setQuery(e.target.value)} aria-describedby="f-err" aria-invalid={Boolean(error)} />
           </div>
           <div className="field"><label htmlFor="f-r">Radius in km</label><select id="f-r" className="select" value={radius} onChange={(e) => setRadius(e.target.value)}>{RADII.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
           <div className="finder__go"><button className="btn" type="submit" disabled={busy}>{busy ? 'Searching…' : 'Search'}</button></div>
@@ -148,17 +149,18 @@ function Finder() {
 
 function Contact() {
   const ref = useReveal();
-  const [loaded, setLoaded] = useState(false);
+  const { loaded, slow, onLoad } = useIframeStatus(FORMS.contact);
   return (
     <section id="contact" className="contact on-dark" aria-labelledby="contact-title">
       <div className="wrap contact__grid" ref={ref}>
         <div className="contact__text">
           <h2 id="contact-title" className="contact__title reveal">Contact</h2>
-          <p className="lead reveal" style={{ '--d': '100ms' }}>Feel free to send us a message and we will get back to you as soon as possible. You can also email us at <a className="link" href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a></p>
+          <p className="lead">Feel free to send us a message and we will get back to you as soon as possible. You can also email us at <a className="link" href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a></p>
         </div>
         <div className="contact__form reveal" style={{ '--d': '200ms' }}>
-          {!loaded && <div className="reg__loading" role="status"><span className="spinner" aria-hidden="true" />Loading…</div>}
-          <iframe src={FORMS.contact} title="Contact form" onLoad={() => setLoaded(true)} className={loaded ? 'is-ready' : ''} allow="" />
+          {!loaded && !slow && <div className="reg__loading" role="status"><span className="spinner" aria-hidden="true" />Loading…</div>}
+          {slow && <div className="reg__loading" role="alert"><p>We could not load the contact form here.</p><a className="btn btn--sm" href={FORMS.contact} target="_blank" rel="noopener noreferrer">Open the form in a new tab</a><p>You can also email <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p></div>}
+          {!slow && <iframe src={FORMS.contact} loading="lazy" title="Contact form" onLoad={onLoad} className={loaded ? 'is-ready' : ''} allow="" />}
           <p className="hint">If the form does not load, <a className="link" href={FORMS.contact} target="_blank" rel="noopener noreferrer">open it in a new tab</a>.</p>
         </div>
       </div>
@@ -172,7 +174,7 @@ export default function GetInvolved() {
   return (
     <main id="main" className="involved">
       <header className="page-head wrap" ref={head}>
-        <h1 className="page-title reveal">Get Involved</h1>
+        <h1 className="page-title">Get Involved</h1>
       </header>
       <Finder />
       <Contact />

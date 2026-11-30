@@ -34,6 +34,17 @@ src/pages/              Home, Classes, Events, Team, GetInvolved (lazy-loaded)
 ```
 Motion is CSS + one shared rAF scroll loop (no animation library). Everything has a `prefers-reduced-motion` static equivalent. Registration uses the existing Jotform forms, pre-filled with the chosen class/event.
 
+## Language (English / Marathi)
+The site is built to accept a Marathi version, but it ships English-only on purpose: translations must be written or reviewed by a Marathi speaker from the foundation, not machine-generated. To enable it:
+1. Add reviewed strings to `src/i18n/mr.js` (keys match `src/i18n/en.js`; anything missing falls back to English).
+2. Set `MARATHI_ENABLED = true` in `src/i18n/config.js` and add the `LanguageSwitch` to the navigation.
+Only navigation, footer and hero labels use `t()` today; longer page copy would be moved into the dictionaries as it is translated.
+
+## Design notes
+- Signature motifs: the arch (hero, team leaders), the dotted halo from the emblem, the rotating "Learn Grow Enrich" seal, and a vine that grows up the left margin as the homepage is read and opens a lotus at the end (`Vine` in `src/components/Motifs.js`, driven by scroll position, fully grown with reduced motion).
+- Icons: `node scripts/make-icons.mjs` rebuilds the favicon and app icons from the namaste mark; `node scripts/make-social-card.mjs` rebuilds the sharing image.
+- Third-party forms (Jotform) and geocoding (Nominatim) show a clear fallback and a link when unreachable.
+
 ## Notes
 - Map tiles: OpenStreetMap (attribution kept). Location search: Nominatim, no API key. The old OpenCage key was removed from the code — **rotate it in OpenCage** since it remains in git history.
 - Rollback: tag `pre-redesign` is the last commit of the previous site.

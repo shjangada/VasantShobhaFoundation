@@ -2,18 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import NavMark from '../assets/nav-mark.png';
 import { useDialog } from '../hooks/useDialog';
+import { useI18n } from '../i18n';
 import '../styles/chrome.css';
 
 const LINKS = [
-  { to: '/classes', label: 'Classes' },
-  { to: '/events', label: 'Events' },
-  { to: '/team', label: 'Team' },
-  { to: '/involved', label: 'Get Involved', end: true },
-  { to: '/involved#contact', label: 'Contact', hash: true },
+  { to: '/classes', key: 'nav.classes' },
+  { to: '/events', key: 'nav.events' },
+  { to: '/team', key: 'nav.team' },
+  { to: '/involved', key: 'nav.involved', end: true },
+  { to: '/involved#contact', key: 'nav.contact', hash: true },
 ];
 
 function MobileMenu({ onClose, pathname, hash }) {
   const { dialogRef, closing, requestClose } = useDialog(onClose);
+  const { t } = useI18n();
   return (
     <div ref={dialogRef} className={`menu ${closing ? 'is-closing' : ''}`} role="dialog" aria-modal="true" aria-label="Site menu" tabIndex={-1}>
       <div className="menu__bar">
@@ -21,9 +23,9 @@ function MobileMenu({ onClose, pathname, hash }) {
         <button type="button" className="nav-toggle is-open" onClick={requestClose} aria-label="Close menu"><span /><span /></button>
       </div>
       <ul className="menu__list">
-        {[{ to: '/', label: 'Home' }, ...LINKS].map((l, i) => (
+        {[{ to: '/', key: 'nav.home' }, ...LINKS].map((l, i) => (
           <li key={l.to} style={{ '--i': i }}>
-            <Link to={l.to} onClick={requestClose} className={isActive(l, pathname, hash) ? 'is-active' : undefined} aria-current={isActive(l, pathname, hash) ? 'page' : undefined}>{l.label}</Link>
+            <Link to={l.to} onClick={requestClose} className={isActive(l, pathname, hash) ? 'is-active' : undefined} aria-current={isActive(l, pathname, hash) ? 'page' : undefined}>{t(l.key)}</Link>
           </li>
         ))}
       </ul>
@@ -44,6 +46,7 @@ export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menu, setMenu] = useState(false);
+  const { t } = useI18n();
 
   useEffect(() => { setMenu(false); }, [pathname, hash]);
 
@@ -78,8 +81,8 @@ export default function NavBar() {
               return (
                 <li key={l.to}>
                   {l.hash
-                    ? <Link to={l.to} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>{l.label}</Link>
-                    : <NavLink to={l.to} end={l.end} className={active ? 'is-active' : undefined}>{l.label}</NavLink>}
+                    ? <Link to={l.to} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>{t(l.key)}</Link>
+                    : <NavLink to={l.to} end={l.end} className={active ? 'is-active' : undefined}>{t(l.key)}</NavLink>}
                 </li>
               );
             })}

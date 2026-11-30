@@ -31,7 +31,7 @@ function Person({ person, index, feature }) {
   return (
     <article ref={ref} className={`person reveal ${feature ? 'person--feature' : 'person--member'} ${index % 2 ? 'is-flipped' : ''}`} aria-labelledby={`n-${person.id}`}>
       <div className="person__pic">
-        <Photo src={person.photo} alt={`Portrait of ${person.name}`} sizes={feature ? '(min-width: 900px) 36vw, 80vw' : '(min-width: 900px) 20vw, 50vw'} className="person__img" ratio={feature ? '4 / 5' : '4 / 5'} position="50% 18%" />
+        <Photo src={person.photo} alt={`Portrait of ${person.name}`} sizes={feature ? '(min-width: 900px) 36vw, 80vw' : '(min-width: 900px) 20vw, 50vw'} className="person__img" ratio="4 / 5" position="50% 18%" eager={feature && index === 0} />
       </div>
       <div className="person__body">
         <p className="eyebrow">{person.position}</p>
@@ -53,7 +53,7 @@ export default function Team() {
   return (
     <main id="main" className="team">
       <header className="page-head wrap" ref={head}>
-        <h1 className="page-title reveal">Our Team</h1>
+        <h1 className="page-title">Our Team</h1>
       </header>
 
       {status === 'loading' && <p className="wrap state" role="status">Loading our team…</p>}
