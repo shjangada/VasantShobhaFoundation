@@ -43,7 +43,7 @@ describe('class schedule parsing', () => {
 
 describe('events data', () => {
   const events = csv('Events.csv').filter((r) => r.title && r.type).map(normalizeEvent);
-  test('keeps every event in the CSV', () => expect(events.length).toBe(19));
+  test('keeps every event in the CSV', () => expect(events.length).toBe(21));
   test('every event has a photo and category', () => events.forEach((e) => { expect(e.photo).toMatch(/^https:/); expect(e.category).toBeTruthy(); }));
   test('slugs are URL-safe', () => events.forEach((e) => expect(e.slug).toMatch(/^[a-z0-9-]+$/)));
   test('gallery photos are split on |', () => {

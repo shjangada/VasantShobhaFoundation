@@ -28,7 +28,7 @@ export const CHAPTERS = [
 
 /** Photos for the Classes page strip (the original slideshow, preserved) + the previously unused local class photos. */
 export const CLASS_PHOTOS = [
-  { src: 'https://i.imgur.com/SI2M4yN.jpeg', alt: 'Community planting drive in Mul' },
+  { src: 'https://i.imgur.com/SI2M4yN.jpeg', alt: 'Community planting drive in Chandrapur' },
   { src: 'https://i.imgur.com/5rHjVWK.jpeg', alt: 'Mahila Day celebration' },
   { src: 'https://i.imgur.com/njc0pg1.jpeg', alt: 'Morning yoga session' },
   { src: 'https://i.imgur.com/iZOowWK.jpeg', alt: 'Baal-Sanskaar cultural presentation' },
